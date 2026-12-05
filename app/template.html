@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI ML Pocket Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool: calm, dense, quick to scan on a phone
+   IDEA a pocket field manual: colour-coded subject tabs, index cards, and worked build sheets
+   PICTURE subject tiles as solid colour fields with progress; each project drawn as a numbered route of stations
+   COLOUR deep navy ground in both themes; subject colours blue #3b4fd8, violet, teal, orange, pink, yellow #f7e463, red #e8452c, pale
+   TYPE Red Hat Display 800 for titles, Red Hat Text for reading, Red Hat Mono for code
+   LAYOUT one column up to 960px; tiles 4 across on laptop, 2 on phone; sticky search; cards open in place, project concepts open in a sheet */
+:root{color-scheme:dark;--bg:#0b1433;--band:#070e27;--card:#111b42;--card2:#17235a;--line:#26346c;--ink:#eef1ff;--mute:#a9b3dc;--faint:#7f8ab8;--code:#060c22;--acc:#f7e463}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:150px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 'Red Hat Text',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto}
+.pad{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{background:var(--band);padding-top:26px;padding-bottom:0}
+h1{font:800 clamp(32px,6vw,48px)/1.05 'Red Hat Display',system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.lede{color:var(--mute);margin:0;max-width:64ch}
+.tabs{display:flex;gap:6px;margin-top:20px}
+.tab{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px 12px 0 0;text-decoration:none;color:var(--mute);font-weight:700;border:1px solid transparent;border-bottom:0}
+.tab b{font-weight:500;font-size:14px;opacity:.75}
+.tab[aria-current=page]{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.view[hidden]{display:none}
+/* learn: tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding-top:22px}
+.tile{position:relative;display:flex;flex-direction:column;gap:2px;text-align:left;border:0;border-radius:16px;padding:14px 14px 12px;min-height:146px;background:var(--c);color:var(--k);cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}
+.tile.on{outline:3px solid var(--ink);outline-offset:2px}
+.tn{font:800 18px/1.15 'Red Hat Display',sans-serif;letter-spacing:-.01em}
+.tc{font-size:14px;font-weight:700;opacity:.8}
+.tg{font-size:13px;line-height:1.35;opacity:.8;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tp{margin-top:auto;padding-top:10px}
+.tp span{display:block;height:6px;border-radius:3px;background:rgba(0,0,0,.2);overflow:hidden}
+.tp i{display:block;height:100%;background:currentColor;border-radius:3px}
+.tp small{font-size:13px;font-weight:500;opacity:.85}
+/* learn: sticky search */
+.sticky{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:18px;padding-top:12px;padding-bottom:10px}
+.search{display:flex;gap:8px}
+.field{position:relative;flex:1;display:flex}
+#q{flex:1;height:48px;font:16px 'Red Hat Text',sans-serif;padding:0 46px 0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+#q::placeholder{color:var(--faint)}
+#q:focus{outline:none;border-color:var(--acc)}
+.clr{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;border-radius:9px;background:transparent;color:var(--mute);cursor:pointer;font-size:22px;line-height:1}
+.prac{height:48px;padding:0 16px;border-radius:12px;border:0;background:var(--acc);color:#0b1433;font-weight:700;cursor:pointer;white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#0b1433}
+.chip i{width:10px;height:10px;border-radius:50%;flex:none}
+.chip b{font-weight:500;opacity:.65}
+.meta{color:var(--mute);font-size:14px;padding:14px 0 2px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.linkbtn{border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;padding:0;font-size:14px}
+/* list */
+.sh{display:flex;align-items:center;gap:10px;margin:30px 0 4px;font:800 24px/1.15 'Red Hat Display',sans-serif;letter-spacing:-.01em}
+.sh i{width:14px;height:14px;border-radius:4px;flex:none}
+.gh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:18px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line);font-weight:700;font-size:15px;color:var(--mute)}
+.gh small{font-weight:500;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
+.card.open{border-color:#3a4c94;background:#121d48}
+.head{display:flex;align-items:stretch}
+.tog{flex:1;display:flex;gap:12px;align-items:flex-start;text-align:left;background:none;border:0;padding:14px 4px 14px 14px;cursor:pointer}
+.dot{width:12px;height:12px;border-radius:4px;margin-top:6px;flex:none}
+.ti{display:block;font-weight:700;font-size:17px;line-height:1.3}
+.su{display:block;color:var(--mute);font-size:15px;line-height:1.45;margin-top:3px}
+.done{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc);vertical-align:2px}
+.star{width:52px;flex:none;background:none;border:0;color:var(--faint);cursor:pointer;display:grid;place-items:center}
+.star svg{width:22px;height:22px}
+.star.on{color:var(--acc)}
+.star.on svg path{fill:currentColor}
+.body{padding:2px 18px 18px 40px;border-top:1px solid var(--line);animation:in .18s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.sec{margin-top:16px}
+.lab{font-size:13px;font-weight:700;color:var(--c,var(--mute));margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sec p{margin:0}
+.lead p{font-size:17px}
+.copy{height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:13px;cursor:pointer}
+pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font:13.5px/1.6 'Red Hat Mono',ui-monospace,Menlo,Consolas,monospace;color:#dfe5ff;white-space:pre}
+.qa{background:color-mix(in srgb,var(--acc) 8%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 25%,var(--line));border-radius:10px;padding:12px 14px}
+.qq{font-weight:700;margin-bottom:6px}
+.warn{border-left:3px solid #e8452c;padding-left:12px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+.acts .lab{width:100%;margin:6px 0 0}
+.lbtn{height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;font-weight:700;font-size:14px;cursor:pointer}
+.lbtn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#0b1433}
+.rel{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-align:left}
+.rel i{width:8px;height:8px;border-radius:50%;flex:none}
+.rel:hover{border-color:var(--mute)}
+.empty{color:var(--mute);padding:28px 0;text-align:center}
+.mh{display:block;margin-top:6px;font:500 13px/1.45 'Red Hat Mono',ui-monospace,monospace;color:var(--acc)}
+.sec.an{background:rgba(255,255,255,.045);border-radius:10px;padding:10px 14px}
+.scn .story{font-size:16px;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.opt b{font-size:15px}
+.opt .why{font-size:14px;color:var(--mute);line-height:1.45}
+.opt .mk{font-size:12px;font-weight:700;letter-spacing:.01em;color:var(--faint)}
+.opt.yes{border-color:color-mix(in srgb,var(--acc) 60%,var(--line));background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.opt.yes .mk{color:var(--acc)}
+.opt.yes .why{color:var(--ink)}
+.out{margin-top:10px !important;padding:10px 12px;border-left:3px solid var(--acc);background:rgba(255,255,255,.04);border-radius:0 10px 10px 0}
+.sec.mem{background:color-mix(in srgb,var(--acc) 10%,transparent);border-radius:10px;padding:10px 14px}
+.sec.mem p{font:700 16px/1.45 'Red Hat Mono',ui-monospace,monospace;color:var(--acc)}
+.gmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto repeat(9,50px);column-gap:6px;margin:16px 0 6px}
+.gcol{grid-row:1/-1;background:rgba(103,183,255,.09);border:1px solid rgba(103,183,255,.18);border-radius:10px}
+.glh{grid-row:1;padding:10px 4px 8px;text-align:center;align-self:start}
+.glh b{display:block;font-size:13px;line-height:1.25}
+.glh small{display:block;font-size:12px;color:var(--mute)}
+.garr{position:relative;display:flex;align-items:flex-start;justify-content:center;padding-top:4px}
+.garr::before{content:'';position:absolute;top:37px;left:calc(50% / var(--k));right:calc(50% / var(--k));height:2px;background:#67b7ff;transform:translateY(-50%)}
+.garr::after{content:'';position:absolute;top:37px;border:6px solid transparent;transform:translateY(-50%)}
+.garr.r::after{right:calc(50% / var(--k) - 6px);border-left-color:#67b7ff}
+.garr.l::after{left:calc(50% / var(--k) - 6px);border-right-color:#67b7ff}
+.garr code{position:relative;z-index:1;background:var(--code);border:1px solid #2f5f93;border-radius:999px;padding:1px 8px;font:500 12px 'Red Hat Mono',ui-monospace,monospace;white-space:nowrap;color:#d6ecff}
+.gcap{font-size:13px;color:var(--mute);margin:4px 0 0}
+mark{background:color-mix(in srgb,var(--acc) 35%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.foot{color:var(--mute);font-size:13px;margin:36px 0 48px}
+/* projects list */
+.plist{display:grid;gap:14px;padding-top:24px;padding-bottom:48px}
+.pcard{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);text-decoration:none;transition:transform .15s}
+.pcard:hover{transform:translateY(-2px)}
+.pfield{background:var(--c);color:var(--k);padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.pfield b{font:800 40px/1 'Red Hat Display',sans-serif}
+.mini{display:flex;align-items:center;gap:0}
+.mini i{width:10px;height:10px;border-radius:50%;border:2px solid currentColor;flex:none}
+.mini s{flex:1;height:2px;background:currentColor;opacity:.6;min-width:4px}
+.ptext{padding:18px 20px}
+.ptext h3{font:800 24px/1.15 'Red Hat Display',sans-serif;margin:4px 0 6px;letter-spacing:-.01em}
+.ptag{font-size:13px;font-weight:700;color:var(--mute)}
+.ptext p{margin:0 0 12px;color:var(--mute)}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+/* project page */
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);font-weight:700;text-decoration:none;margin-top:12px}
+.phero{background:var(--c);color:var(--k);border-radius:20px;padding:clamp(20px,4vw,34px);margin-top:6px}
+.phero h2{font:800 clamp(30px,5vw,44px)/1.05 'Red Hat Display',sans-serif;letter-spacing:-.02em;margin:6px 0 10px;text-wrap:balance}
+.phero p{margin:0 0 16px;max-width:66ch;font-size:17px}
+.phero .ptag{color:inherit;opacity:.8}
+.phero .stack span{background:rgba(255,255,255,.28);border-color:rgba(0,0,0,.15)}
+.route{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 0}
+.route li{position:relative;padding:0 8px}
+.route li::before{content:'';position:absolute;top:17px;left:0;right:0;height:3px;background:var(--c)}
+.route li:first-child::before{left:50%}
+.route li:last-child::before{right:50%}
+.route button{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;background:none;border:0;cursor:pointer;text-align:center;padding:0}
+.route b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--bg);border:3px solid var(--c);font-weight:800;font-size:15px}
+.route span{font-size:13px;line-height:1.3;color:var(--mute)}
+.route button:hover b{background:var(--c);color:var(--k)}
+.h3{font:800 26px/1.15 'Red Hat Display',sans-serif;letter-spacing:-.01em;margin:40px 0 12px}
+.brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.box h4{margin:0 0 6px;font-size:14px;color:var(--mute)}
+.box p,.box ul{margin:0}
+.box ul{padding-left:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stage{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;margin:22px 0;scroll-margin-top:20px}
+.snum{width:44px;height:44px;border-radius:50%;background:var(--c);color:var(--k);display:grid;place-items:center;font:800 18px 'Red Hat Display',sans-serif;position:sticky;top:12px}
+.stage h4{font:800 21px/1.2 'Red Hat Display',sans-serif;margin:6px 0 4px}
+.goal{color:var(--mute);margin:0 0 8px}
+.stage ul{margin:0 0 12px;padding-left:20px}
+.stage li{margin:3px 0}
+.cc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.cc>span{font-size:13px;font-weight:700;color:var(--mute);margin-right:2px}
+.gates td:last-child{white-space:nowrap;font-weight:700}
+.opt{columns:2 300px;column-gap:28px;padding-left:20px;margin:0}
+.opt li{margin:0 0 8px;break-inside:avoid}
+.pitch{margin:0;background:var(--card);border-left:4px solid var(--c);border-radius:0 14px 14px 0;padding:18px 20px;font-size:17px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+summary{cursor:pointer;padding:14px 16px;font-weight:700;min-height:44px}
+details p{margin:0;padding:0 16px 16px;color:var(--ink)}
+.note{color:var(--mute);font-size:13px;margin:28px 0 48px}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:20;background:rgba(3,6,18,.74);display:grid;place-items:center;padding:16px}
+.ov[hidden]{display:none}
+.pc{width:100%;max-width:640px;max-height:calc(100% - 16px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.pm{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.pc h2{font:800 26px/1.15 'Red Hat Display',sans-serif;margin:8px 0 10px;letter-spacing:-.01em}
+.pq{font-size:18px;font-weight:500;margin:0 0 14px}
+.pa{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px}
+.pbtns button{height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-weight:500}
+.pbtns .main{background:var(--acc);color:#0b1433;border-color:var(--acc);font-weight:700}
+.sheethead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.phd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap}
+.ptabs button{min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-size:14px;font-weight:500;cursor:pointer}
+.ptabs button[aria-selected=true]{background:var(--ink);color:#0b1433;border-color:var(--ink)}
+.drbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:14px;color:var(--mute)}
+#dtopic{height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font:15px 'Red Hat Text',sans-serif;padding:0 8px}
+#dscore{margin-left:auto;font-weight:700;color:var(--ink)}
+.dsc{font-size:17px;font-weight:500;margin:6px 0 12px}
+.blank{background:color-mix(in srgb,var(--acc) 28%,transparent);color:var(--acc);border-radius:4px;padding:0 4px;font-weight:700}
+#dcode pre{margin-bottom:12px}
+#dans{width:100%;height:48px;font:16px 'Red Hat Mono',ui-monospace,monospace;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--code);color:var(--ink);margin:4px 0 12px}
+#dwhy{width:100%;font:16px/1.5 'Red Hat Text',sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--code);color:var(--ink);margin:4px 0 12px;resize:vertical}
+#dans:focus,#dwhy:focus{outline:none;border-color:var(--acc)}
+.lines{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:6px 0;overflow-x:auto;margin-bottom:10px}
+.ln{display:flex;gap:10px;min-width:100%;width:max-content;min-height:36px;align-items:center;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:2px 14px 2px 9px;cursor:pointer;font:13.5px/1.5 'Red Hat Mono',ui-monospace,monospace;color:#dfe5ff}
+.ln .no{color:var(--faint);min-width:1.4em;text-align:right;flex:none}
+.ln code{font:inherit;white-space:pre}
+.ln:hover{background:rgba(255,255,255,.05)}
+.ln.sel{background:color-mix(in srgb,var(--acc) 14%,transparent);border-left-color:var(--acc)}
+.ln.isbad{background:rgba(232,69,44,.2);border-left-color:#e8452c}
+.hint{font-size:14px;color:var(--mute);margin:0 0 10px}
+.hint.warnh{color:var(--acc);font-weight:700}
+#dres{margin:4px 0 14px;padding:14px;border-radius:12px;background:var(--code);border:1px solid var(--line)}
+#dres p{margin:0 0 10px}
+#dres pre{margin-bottom:12px}
+#dres .lab{margin-top:6px}
+.rv{font-weight:700;font-size:16px}
+.rv.ok{color:var(--acc)}
+.rv.bad{color:#ff8a73}
+.rv.mid{color:#c9d1f5}
+.grading{color:var(--mute)}
+.selfm{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.selfm button{height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-weight:500}
+.pbtns button:disabled{opacity:.5;cursor:default}
+.x{width:44px;height:44px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-size:22px}
+#sheet .body{padding:0;border:0;animation:none}
+@media(max-width:600px){
+  .body{padding-left:16px;padding-right:16px}
+  .prac{padding:0 12px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile{min-height:136px}
+  .pcard{grid-template-columns:minmax(0,1fr)}
+  .pfield{flex-direction:row;align-items:center}
+  .mini{flex:1;max-width:60%}
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .snum{position:static}
+  .route{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stk thead{display:none}
+  .stk tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}
+  .stk td{border:0;padding:3px 12px}
+  .stk td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:700}
+  .ov{padding:0;align-items:end}
+  .pc{max-height:92%;border-radius:18px 18px 0 0}
+}
+@media(prefers-reduced-motion:reduce){.body{animation:none}.tile,.pcard{transition:none}}
+</style>
+</head>
+<body>
+<header class="top pad"><div class="wrap">
+  <h1>AI ML Pocket Reference</h1>
+  <p class="lede">Learn the theory, the interview answers, Git and the commands, then see how they come together in three complete, production-grade builds.</p>
+  <nav class="tabs" aria-label="Sections">
+    <a class="tab" id="tab-learn" href="#learn">Learn <b id="tabn"></b></a>
+    <a class="tab" id="tab-proj" href="#projects">Projects <b>3 builds</b></a>
+  </nav>
+</div></header>
+
+<section class="view" id="v-learn">
+  <div class="pad"><div class="wrap"><div class="tiles" id="tiles"></div></div></div>
+  <div class="sticky pad"><div class="wrap">
+    <div class="search">
+      <div class="field">
+        <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Search: dropout, RAG, git revert, p-value" aria-label="Search cards">
+        <button class="clr" id="clr" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <button class="prac" id="pr" type="button">Practice</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div></div>
+  <main class="pad"><div class="wrap">
+    <div class="meta"><span id="count"></span><button class="linkbtn" id="collapse" type="button" hidden>Close all cards</button></div>
+    <div id="list"></div>
+    <p class="foot">Each card has what a concept is, how it works, where it's used, an example or code, an interview question with an answer, and a common mistake. Mark cards as learned to track progress; saved and learned cards stay in this browser.</p>
+  </div></main>
+</section>
+
+<section class="view pad" id="v-projects" hidden><div class="wrap">
+  <div class="plist" id="plist"></div>
+</div></section>
+
+<section class="view pad" id="v-project" hidden><div class="wrap" id="proj"></div></section>
+
+<div class="ov" id="ov" hidden>
+  <div class="pc" role="dialog" aria-modal="true" aria-label="Practice">
+    <div class="phd">
+      <div class="ptabs" role="tablist" aria-label="Practice mode">
+        <button type="button" role="tab" data-mode="qa" aria-selected="true">Interview questions</button>
+        <button type="button" role="tab" data-mode="fill" aria-selected="false">Fill the gap</button>
+        <button type="button" role="tab" data-mode="spot" aria-selected="false">Spot the mistake</button>
+      </div>
+      <button class="x" type="button" id="pclose" aria-label="Close practice">×</button>
+    </div>
+    <div id="pqa">
+      <div class="pm" id="pm"></div>
+      <h2 id="pt"></h2>
+      <p class="pq" id="pq"></p>
+      <div class="pa" id="pa" hidden></div>
+      <div class="pbtns">
+        <button class="main" id="ps" type="button">Show answer</button>
+        <button id="pn" type="button">Next question</button>
+        <button id="po" type="button">Open card</button>
+      </div>
+    </div>
+    <div id="pdr" hidden>
+      <div class="drbar"><label for="dtopic">Topic</label><select id="dtopic"></select><span id="dscore"></span></div>
+      <div class="pm" id="dmeta"></div>
+      <p class="dsc" id="dsc"></p>
+      <div id="dcode"></div>
+      <div id="dfill"><label for="dans" class="lab">Your answer for the blank</label><input id="dans" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" enterkeyhint="done"></div>
+      <div id="dspot" hidden><p class="hint" id="dhint">Tap the line that's wrong.</p><label for="dwhy" class="lab">Why is it wrong? (optional)</label><textarea id="dwhy" rows="3" placeholder="Explain in your own words. Leave it empty and you'll get the explanation."></textarea></div>
+      <div id="dres" hidden aria-live="polite"></div>
+      <div class="pbtns">
+        <button class="main" id="dcheck" type="button">Check</button>
+        <button id="dshow" type="button">Show answer</button>
+        <button id="dnext" type="button">Next</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="ov" id="sheet" hidden>
+  <div class="pc" role="dialog" aria-modal="true" aria-labelledby="sht" id="shc"></div>
+</div>
+
+<script>
+{
+const CATS=/*CATS*/;
+const CARDS=/*CARDS*/;
+const PROJECTS=/*PROJECTS*/;
+const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let saved=new Set(LS.get('aimlref.saved.v1',[])),learned=new Set(LS.get('aimlref.learned.v1',[]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=Object.fromEntries(CARDS.map(c=>[c.id,c]));
+const catById=Object.fromEntries(CATS.map(c=>[c.id,c]));
+const projById=Object.fromEntries(PROJECTS.map(p=>[p.id,p]));
+CARDS.forEach(c=>{c.hay=[c.t,c.k,c.s,c.w,c.an,c.h,c.u,c.x,c.m,c.q,c.a,c.p,c.g,c.sc?c.sc[0]+' '+c.sc[1].map(o=>o[0]+' '+o[2]).join(' ')+' '+c.sc[2]:''].filter(Boolean).join(' ').toLowerCase();c.tl=c.t.toLowerCase();c.kl=(c.k||'').toLowerCase();c.sl=c.s.toLowerCase()});
+const $=s=>document.querySelector(s);
+const list=$('#list'),tiles=$('#tiles'),chips=$('#chips'),count=$('#count'),input=$('#q'),clr=$('#clr'),collapse=$('#collapse');
+let cat='all',q='',open=new Set(),pendingStage=null;
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.5l-5.4 2.9 1.2-5.9-4.4-4.1 6-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+const nIn=id=>CARDS.filter(c=>c.c===id).length;
+const lIn=id=>CARDS.filter(c=>c.c===id&&learned.has(c.id)).length;
+const terms=()=>q.toLowerCase().split(/\s+/).filter(Boolean);
+function hl(text){
+  const h=esc(text),ts=terms().filter(t=>t.length>1);
+  if(!ts.length)return h;
+  const re=new RegExp('('+ts.map(t=>esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
+  return h.replace(/(&[#a-z0-9]+;)|([^&]+)/gi,(m,ent,txt)=>ent?ent:txt.replace(re,'<mark>$1</mark>'));
+}
+function pool(){
+  const ts=terms();
+  let r=CARDS.filter(c=>cat==='all'||(cat==='saved'?saved.has(c.id):c.c===cat));
+  if(ts.length){
+    r=r.filter(c=>ts.every(t=>c.hay.includes(t)))
+       .map(c=>({c,s:ts.reduce((a,t)=>a+(c.tl.includes(t)?8:0)+(c.kl.includes(t)?3:0)+(c.sl.includes(t)?2:0),0)}))
+       .sort((a,b)=>b.s-a.s).map(o=>o.c);
+  }
+  return r;
+}
+/* ---------- learn view ---------- */
+function renderTiles(){
+  tiles.innerHTML=CATS.map(c=>{const n=nIn(c.id),l=lIn(c.id);
+    return `<button class="tile${cat===c.id?' on':''}" type="button" data-cat="${c.id}" style="--c:${c.color};--k:${c.ink}" aria-pressed="${cat===c.id}"><span class="tn">${esc(c.name)}</span><span class="tc">${n} cards</span><span class="tg">${esc(c.groups.join(', '))}</span><span class="tp"><span><i style="width:${n?Math.round(l/n*100):0}%"></i></span><small>${l} of ${n} learned</small></span></button>`}).join('');
+  $('#tabn').textContent=CARDS.length+' cards';
+}
+function renderChips(){
+  const all=[{id:'all',name:'All',n:CARDS.length},...CATS.map(c=>({id:c.id,name:c.name,n:nIn(c.id),color:c.color})),{id:'saved',name:'Saved',n:saved.size}];
+  chips.innerHTML=all.map(c=>`<button class="chip" type="button" data-cat="${c.id}" aria-pressed="${cat===c.id}">${c.color?`<i style="background:${c.color}"></i>`:''}${esc(c.name)} <b>${c.n}</b></button>`).join('');
+}
+function sec(label,text,cls){return text?`<div class="sec ${cls||''}"><div class="lab">${label}</div><p>${hl(text)}</p></div>`:''}
+const GLANES=[['Working directory','your desk'],['Staging area','the box'],['Local repository','your shelf'],['Remote (GitHub)','the warehouse']];
+const GROWS=[['git clone',4,1],['git add',1,2],['git commit',2,3],['git push',3,4],['git fetch',4,3],['git pull',4,1],['git switch',3,1],['restore --staged',3,2],['git restore',2,1]];
+function fig(id){
+  if(id!=='gitmap')return '';
+  let h='<div class="gmap" role="img" aria-label="Git commands moving changes between working directory, staging area, local repository and remote">';
+  GLANES.forEach((l,i)=>{h+=`<div class="gcol" style="grid-column:${i+1}"></div><div class="glh" style="grid-column:${i+1}"><b>${l[0]}</b><small>${l[1]}</small></div>`});
+  GROWS.forEach((r,j)=>{const a=Math.min(r[1],r[2]),b=Math.max(r[1],r[2]);h+=`<div class="garr ${r[2]>r[1]?'r':'l'}" style="grid-row:${j+2};grid-column:${a}/${b+1};--k:${b-a+1}"><code>${r[0]}</code></div>`});
+  return h+'</div><p class="gcap">Arrows show where each command moves your changes. Right = towards sharing, left = bringing work back.</p>';
+}
+function scen(c){
+  if(!c.sc)return '';
+  const [story,opts,outcome]=c.sc;
+  return `<div class="sec scn"><div class="lab">Real-life example</div><p class="story">${hl(story)}</p><div class="opts">`+
+    opts.map(o=>`<div class="opt ${o[1]?'yes':'no'}"><span class="mk">${o[1]?'✓ Best fit':'✗ Not this'}</span><b>${hl(o[0])}</b><span class="why">${hl(o[2])}</span></div>`).join('')+
+    `</div><p class="out"><b>Decision:</b> ${hl(outcome)}</p></div>`;
+}
+function relChip(id){const c=byId[id];return `<button class="rel" type="button" data-sheet="${id}"><i style="background:${catById[c.c].color}"></i>${esc(c.t)}</button>`}
+function body(c){
+  const C=catById[c.c];
+  const related=CARDS.filter(x=>x.c===c.c&&x.g===c.g&&x.id!==c.id).slice(0,5);
+  return `<div class="body" style="--c:${c.c==='ml'?'#8c9bff':c.c==='ops'?'#ff8a73':C.color}">`+
+    sec('What it is',c.w,'lead')+(c.d?fig(c.d):'')+scen(c)+sec('Think of it like',c.an,'an')+sec('How it works',c.h)+sec(c.c==='git'?'When you’d use it':'Where it’s used',c.u)+
+    (c.x?`<div class="sec"><div class="lab"><span>${c.c==='cmd'?'Code':'Example'}</span><button class="copy" type="button" data-copy="${c.id}">Copy</button></div><pre>${hl(c.x)}</pre></div>`:'')+
+    (c.m?`<div class="sec mem"><div class="lab">Remember it as</div><p>${hl(c.m)}</p></div>`:'')+
+    (c.q?`<div class="sec"><div class="lab">Interview question</div><div class="qa"><div class="qq">${hl(c.q)}</div><div>${hl(c.a)}</div></div></div>`:'')+
+    (c.p?`<div class="sec warn"><div class="lab">Watch out</div><p>${hl(c.p)}</p></div>`:'')+
+    `<div class="acts"><button class="lbtn" type="button" data-learn="${c.id}" aria-pressed="${learned.has(c.id)}">${learned.has(c.id)?'Learned ✓':'Mark as learned'}</button>`+
+    (related.length?`<div class="lab">More in ${esc(C.name)}: ${esc(c.g)}</div>`+related.map(x=>relChip(x.id)).join(''):'')+
+    (c.used?`<div class="lab">Used in projects</div>`+c.used.map(u=>`<button class="rel" type="button" data-goto="${u.p}:${u.s}"><i style="background:${projById[u.p].color}"></i>${esc(u.n)}, stage ${u.s+1}</button>`).join(''):'')+
+    `</div></div>`;
+}
+function cardHTML(c){
+  const C=catById[c.c],o=open.has(c.id),s=saved.has(c.id);
+  return `<article class="card${o?' open':''}" id="${c.id}"><div class="head"><button class="tog" type="button" data-id="${c.id}" aria-expanded="${o}"><span class="dot" style="background:${C.color}"></span><span><span class="ti">${hl(c.t)}${learned.has(c.id)?'<span class="done">Learned</span>':''}</span><span class="su">${hl(c.s)}</span>${c.m?`<span class="mh">${hl(c.m)}</span>`:''}</span></button><button class="star${s?' on':''}" type="button" data-star="${c.id}" aria-pressed="${s}" aria-label="Save ${esc(c.t)}">${STAR}</button></div>${o?body(c):''}</article>`;
+}
+function render(){
+  const r=pool(),ts=terms();
+  if(ts.length&&r.length<=2)r.forEach(c=>open.add(c.id));
+  const label=cat==='all'?'':cat==='saved'?' in Saved':' in '+catById[cat].name;
+  count.textContent=(ts.length?`${r.length} matching card${r.length===1?'':'s'}`:`${r.length} card${r.length===1?'':'s'}`)+label;
+  let html='',lastC=null,lastG=null;
+  const grouped=!ts.length&&cat!=='saved';
+  for(const c of r){
+    if(grouped){
+      if(cat==='all'&&c.c!==lastC){const C=catById[c.c];html+=`<h2 class="sh"><i style="background:${C.color}"></i>${esc(C.name)}</h2>`;lastG=null}
+      if(c.g!==lastG){const gl=r.filter(x=>x.c===c.c&&x.g===c.g);html+=`<div class="gh"><span>${esc(c.g)}</span><small>${gl.filter(x=>learned.has(x.id)).length} of ${gl.length} learned</small></div>`}
+      lastC=c.c;lastG=c.g;
+    }
+    html+=cardHTML(c);
+  }
+  list.innerHTML=r.length?html:`<div class="empty">${cat==='saved'&&!ts.length?'No saved cards yet. Tap the star on any card to keep it here.':'Nothing matches “'+esc(q)+'”. Try a shorter word or choose All.'}</div>`;
+  clr.hidden=!q;collapse.hidden=!open.size;
+  renderTiles();renderChips();
+}
+function refreshCard(id){
+  const el=document.getElementById(id),c=byId[id];
+  if(el&&c)el.outerHTML=cardHTML(c);
+  collapse.hidden=!open.size;
+}
+/* ---------- projects ---------- */
+function mini(n){let s='';for(let i=0;i<n;i++){s+='<i></i>';if(i<n-1)s+='<s></s>'}return s}
+function renderProjects(){
+  $('#plist').innerHTML=PROJECTS.map((p,i)=>{const nc=new Set(p.stages.flatMap(s=>s.concepts)).size;
+    return `<a class="pcard" href="#${p.id}" style="--c:${p.color};--k:${p.ink}"><div class="pfield"><b>${i+1}</b><div class="mini" aria-hidden="true">${mini(p.stages.length)}</div></div><div class="ptext"><div class="ptag">${esc(p.tag)}</div><h3>${esc(p.title)}</h3><p>${esc(p.oneline)}</p><div class="stack"><span>${p.stages.length} stages</span><span>${nc} concept cards</span>${p.stack.slice(0,5).map(s=>`<span>${esc(s)}</span>`).join('')}</div></div></a>`}).join('');
+}
+function renderProject(p){
+  const st=`--c:${p.color};--k:${p.ink}`;
+  const cchip=id=>relChip(id);
+  $('#proj').innerHTML=
+  `<a class="back" href="#projects">← All projects</a>
+  <div class="phero" style="${st}"><div class="ptag">${esc(p.tag)}</div><h2>${esc(p.title)}</h2><p>${esc(p.oneline)}</p><div class="stack">${p.stack.map(s=>`<span>${esc(s)}</span>`).join('')}</div></div>
+  <ol class="route" style="${st}" aria-label="Build stages">${p.stages.map((s,i)=>`<li><button type="button" data-stage="${i}"><b>${i+1}</b><span>${esc(s.t)}</span></button></li>`).join('')}</ol>
+  <h3 class="h3">The brief</h3>
+  <div class="brief"><div class="box"><h4>Problem</h4><p>${esc(p.problem)}</p></div><div class="box"><h4>Users</h4><p>${esc(p.users)}</p><h4 style="margin-top:12px">Constraints</h4><ul>${p.constraints.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div></div>
+  <h3 class="h3">How success is measured</h3>
+  <div class="tbl"><table class="stk"><thead><tr><th>Metric</th><th>Target</th><th>Why it matters</th></tr></thead><tbody>${p.metrics.map(m=>`<tr><td data-l="Metric">${esc(m[0])}</td><td data-l="Target">${esc(m[1])}</td><td data-l="Why it matters">${esc(m[2])}</td></tr>`).join('')}</tbody></table></div>
+  <h3 class="h3">Data and repository</h3>
+  <div class="box"><p>${esc(p.data)}</p></div>
+  <div class="sec"><div class="lab">Repository layout</div><pre>${esc(p.repo)}</pre></div>
+  <h3 class="h3">Build it, stage by stage</h3>
+  ${p.stages.map((s,i)=>`<section class="stage" id="st-${i}" style="${st}"><div class="snum">${i+1}</div><div><h4>${esc(s.t)}</h4><p class="goal">${esc(s.goal)}</p><ul>${s.do.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>${s.code?`<div class="sec"><div class="lab"><span>Code</span><button class="copy" type="button" data-pcopy="${p.id}:${i}">Copy</button></div><pre>${esc(s.code)}</pre></div>`:''}<div class="cc"><span>Concepts used</span>${s.concepts.map(cchip).join('')}</div></div></section>`).join('')}
+  <h3 class="h3">Release gates</h3>
+  <div class="tbl gates"><table><thead><tr><th>Check before every release</th><th>Must be</th></tr></thead><tbody>${p.gates.map(g=>`<tr><td>${esc(g[0])}</td><td>${esc(g[1])}</td></tr>`).join('')}</tbody></table></div>
+  <h3 class="h3">What makes it production-grade</h3>
+  <ul class="opt">${p.optim.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>
+  <h3 class="h3">Explain it in 60 seconds</h3>
+  <blockquote class="pitch" style="${st}">${esc(p.pitch)}</blockquote>
+  <h3 class="h3">Interview questions on this build</h3>
+  ${p.qa.map(x=>`<details><summary>${esc(x[0])}</summary><p>${esc(x[1])}</p></details>`).join('')}
+  <h3 class="h3">Common mistakes</h3>
+  <ul class="opt">${p.mistakes.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>
+  <p class="note">Targets and thresholds are design goals for this build, not measured results. Tool versions change, so check library docs if an API call differs.</p>`;
+}
+/* ---------- card sheet ---------- */
+const sheet=$('#sheet'),shc=$('#shc');let sheetId=null,sheetFrom=null;
+function openSheet(id){
+  const c=byId[id];if(!c)return;const C=catById[c.c];sheetId=id;
+  if(sheet.hidden)sheetFrom=document.activeElement;
+  shc.innerHTML=`<div class="sheethead"><div><div class="pm"><span class="dot" style="background:${C.color};margin:0"></span>${esc(C.name)}, ${esc(c.g)}</div><h2 id="sht">${esc(c.t)}</h2></div><button class="x" type="button" data-close aria-label="Close">×</button></div><p style="margin:0;color:var(--mute)">${esc(c.s)}</p>${body(c)}`;
+  sheet.hidden=false;shc.scrollTop=0;shc.querySelector('[data-close]').focus();
+}
+function closeSheet(){sheet.hidden=true;sheetId=null;if(sheetFrom&&sheetFrom.focus)sheetFrom.focus()}
+sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
+/* ---------- shared actions ---------- */
+function copyText(btn,text){
+  const done=m=>{btn.textContent=m;setTimeout(()=>{btn.textContent='Copy'},1400)};
+  try{navigator.clipboard.writeText(text).then(()=>done('Copied'),()=>done('Select and copy'))}catch(err){done('Select and copy')}
+}
+function afterToggle(id){
+  if(!$('#v-learn').hidden){if(cat==='saved')render();else{refreshCard(id);renderTiles();renderChips()}}
+  if(sheetId){const keep=shc.scrollTop;openSheet(sheetId);shc.scrollTop=keep}
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-id],[data-star],[data-learn],[data-copy],[data-pcopy],[data-sheet],[data-goto],[data-cat],[data-stage],[data-close]');
+  if(!t)return;
+  const d=t.dataset;
+  if(d.id){open.has(d.id)?open.delete(d.id):open.add(d.id);refreshCard(d.id)}
+  else if(d.star){saved.has(d.star)?saved.delete(d.star):saved.add(d.star);LS.set('aimlref.saved.v1',[...saved]);afterToggle(d.star)}
+  else if(d.learn){learned.has(d.learn)?learned.delete(d.learn):learned.add(d.learn);LS.set('aimlref.learned.v1',[...learned]);afterToggle(d.learn)}
+  else if(d.copy){copyText(t,byId[d.copy].x)}
+  else if(d.pcopy){const [pid,i]=d.pcopy.split(':');copyText(t,projById[pid].stages[+i].code)}
+  else if(d.sheet){openSheet(d.sheet)}
+  else if(d.goto){const [pid,i]=d.goto.split(':');closeSheet();pendingStage=+i;location.hash=pid}
+  else if(d.stage!==undefined){const el=document.getElementById('st-'+d.stage);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+  else if(d.cat){cat=(cat===d.cat&&t.classList.contains('tile'))?'all':d.cat;render();if(t.classList.contains('tile'))$('#v-learn .sticky').scrollIntoView({block:'start'})}
+  else if('close' in d){closeSheet()}
+});
+input.addEventListener('input',()=>{q=input.value.trim();render()});
+clr.addEventListener('click',()=>{input.value='';q='';render();input.focus()});
+collapse.addEventListener('click',()=>{open.clear();render()});
+/* ---------- practice ---------- */
+const DRILLS=/*DRILLS*/;
+const TOPICS=[['all','All topics'],['git','Git'],['sql','SQL'],['pd','pandas and NumPy'],['skl','scikit-learn'],['tf','TensorFlow and Keras'],['ops','Docker, Linux and MLOps'],['llm','LLM apps']];
+const topicName=k=>(TOPICS.find(t=>t[0]===k)||['',''])[1];
+const ov=$('#ov');let cur=null,last=null,pmode='qa',dcur=null,dlast=null,dsel=null,ddone=false;
+let solved=new Set(LS.get('aimlref.drills.v1',[]));
+const dscore={fill:[0,0],spot:[0,0]};
+let samplerP=null;
+function sampler(){if(!samplerP){samplerP=(window.claude&&typeof window.claude.use==='function')?Promise.resolve(window.claude.use('sample')).catch(()=>null):Promise.resolve(null)}return samplerP}
+$('#dtopic').innerHTML=TOPICS.map(t=>`<option value="${t[0]}">${esc(t[1])}</option>`).join('');
+function nextQ(){
+  const p=pool().filter(c=>c.q);
+  if(!p.length){$('#pm').textContent='';$('#pt').textContent='No questions here';$('#pq').textContent='Clear the search or choose another subject.';$('#pa').hidden=true;cur=null;return}
+  let c;do{c=p[Math.floor(Math.random()*p.length)]}while(p.length>1&&c===last);
+  cur=last=c;const C=catById[c.c];
+  $('#pm').innerHTML=`<span class="dot" style="background:${C.color};margin:0"></span>${esc(C.name)}, one of ${p.length} questions in this set`;
+  $('#pt').textContent=c.t;$('#pq').textContent=c.q;
+  const pa=$('#pa');pa.textContent=c.a;pa.hidden=true;$('#ps').hidden=false;
+}
+function setMode(m){
+  pmode=m;
+  document.querySelectorAll('.ptabs [data-mode]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.mode===m)));
+  $('#pqa').hidden=m!=='qa';$('#pdr').hidden=m==='qa';
+  if(m==='qa')nextQ();else nextD();
+}
+function updScore(){if(pmode==='qa')return;const s=dscore[pmode];$('#dscore').textContent=s[1]?`${s[0]} of ${s[1]} right this session`:''}
+function nextD(){
+  const tp=$('#dtopic').value;
+  const all=DRILLS.filter(d=>d.m===pmode&&(tp==='all'||d.tp===tp));
+  if(!all.length){$('#dsc').textContent='No exercises for this topic yet.';$('#dcode').innerHTML='';return}
+  let src=all.filter(d=>!solved.has(d.id)&&d!==dlast);
+  if(!src.length)src=all.filter(d=>d!==dlast);
+  if(!src.length)src=all;
+  dcur=dlast=src[Math.floor(Math.random()*src.length)];dsel=null;ddone=false;
+  const left=all.filter(d=>!solved.has(d.id)).length;
+  $('#dmeta').textContent=`${topicName(dcur.tp)}, ${left} of ${all.length} not yet solved`;
+  $('#dsc').textContent=dcur.sc;
+  if(pmode==='fill'){
+    $('#dcode').innerHTML=`<pre>${esc(dcur.code).replace(/_{4,}/g,'<span class="blank">____</span>')}</pre>`;
+    $('#dfill').hidden=false;$('#dspot').hidden=true;$('#dans').value='';$('#dshow').hidden=false;
+  }else{
+    $('#dcode').innerHTML=`<div class="lines">${dcur.code.split('\n').map((l,i)=>`<button type="button" class="ln" data-ln="${i+1}"><span class="no">${i+1}</span><code>${esc(l)||' '}</code></button>`).join('')}</div>`;
+    $('#dfill').hidden=true;$('#dspot').hidden=false;$('#dwhy').value='';$('#dshow').hidden=true;
+    const h=$('#dhint');h.textContent="Tap the line that's wrong.";h.classList.remove('warnh');
+  }
+  const r=$('#dres');r.hidden=true;r.innerHTML='';$('#dcheck').disabled=false;
+  updScore();
+}
+function showRes(h){const r=$('#dres');r.innerHTML=h;r.hidden=false}
+function record(ok){const s=dscore[pmode];s[1]++;if(ok){s[0]++;solved.add(dcur.id);LS.set('aimlref.drills.v1',[...solved])}updScore()}
+function norm(s,ci){s=String(s).trim().replace(/\s+/g,' ').replace(/"/g,"'").replace(/;\s*$/,'').replace(/\s*([=,()\[\]{}:])\s*/g,'$1');return ci?s.toLowerCase():s}
+function parseJ(txt){if(!txt)return null;try{return JSON.parse(txt)}catch(e){}const m=String(txt).match(/\{[\s\S]*\}/);if(m){try{return JSON.parse(m[0])}catch(e){}}return null}
+function fillPrompt(ans){return `You grade one answer in a coding practice app. Accept equivalent alternatives (different quotes or spacing, another valid way to do exactly this task), but be strict about anything that would fail or do something different.
+Task: ${dcur.sc}
+Code (the blank is ____):
+${dcur.code}
+Reference answer(s): ${dcur.ans.join('  |  ')}
+Why the reference is right: ${dcur.ex}
+Student's answer for the blank: ${ans}
+Reply with JSON only, no other text: {"correct": true or false, "feedback": "one or two short sentences to the student in plain English; if wrong, say exactly what is wrong; if right but different from the reference, say so"}`}
+function spotPrompt(why){const nl=dcur.code.split('\n').map((l,i)=>`${i+1}: ${l}`).join('\n');return `You grade one answer in a coding practice app. The student must explain why a line of code is wrong for the task.
+Task: ${dcur.sc}
+Code with line numbers:
+${nl}
+The real mistake is on line ${dcur.bad.join(' and ')}: ${dcur.ex}
+Correct version: ${dcur.fix}
+The student picked line ${dsel} and explained: "${why}"
+Judge only the explanation. "correct" means it names the real problem (any wording). "partly" means it is on the right track but vague or misses the key consequence. "wrong" means it misses the real problem.
+Reply with JSON only, no other text: {"verdict": "correct" or "partly" or "wrong", "feedback": "one or two short sentences to the student: what they got right and what they missed"}`}
+function fillResult(ok,fb,revealed){
+  let h=revealed?'<p class="rv mid">Here is the answer</p>':ok===true?'<p class="rv ok">✓ Correct</p>':ok===false?'<p class="rv bad">✗ Not quite</p>':'<p class="rv mid">Compare your answer with the model answer</p>';
+  if(fb)h+=`<p>${esc(fb)}</p>`;
+  h+=`<div class="lab">Answer</div><pre>${esc(dcur.ans[0])}</pre>`+(dcur.ans.length>1?`<p class="grading">Also accepted: ${esc(dcur.ans.slice(1).join(', '))}</p>`:'')+`<div class="lab">Why</div><p>${esc(dcur.ex)}</p>`;
+  if(ok===null&&!revealed)h+=`<div class="selfm"><button type="button" data-self="1">I got it right</button><button type="button" data-self="0">I got it wrong</button></div>`;
+  showRes(h);
+  if(revealed)record(false);else if(ok!==null)record(ok);
+}
+async function checkFill(){
+  if(ddone)return;
+  const raw=$('#dans').value.trim();if(!raw){$('#dans').focus();return}
+  ddone=true;$('#dcheck').disabled=true;
+  if(dcur.ans.some(a=>norm(a,dcur.ci)===norm(raw,dcur.ci)))return fillResult(true,null);
+  showRes('<p class="grading">Checking your answer…</p>');
+  const s=await sampler();
+  if(!s)return fillResult(null,null);
+  try{const r=await s(fillPrompt(raw),{modelTier:'quick'});const j=parseJ(r&&r.text);fillResult(j?!!j.correct:null,j&&j.feedback)}
+  catch(e){fillResult(null,e&&e.code==='rate_limited'?'Too many checks in a short time. Compare with the answer below.':null)}
+}
+async function checkSpot(){
+  if(ddone)return;
+  if(dsel==null){const h=$('#dhint');h.textContent='Tap a line first, then press Check.';h.classList.add('warnh');return}
+  ddone=true;$('#dcheck').disabled=true;
+  const lineOk=dcur.bad.includes(dsel);
+  document.querySelectorAll('#dcode .ln').forEach(b=>{if(dcur.bad.includes(+b.dataset.ln))b.classList.add('isbad')});
+  const hn=$('#dhint');hn.classList.remove('warnh');hn.textContent=lineOk?'Right line. The red line is the mistake.':'The red line is the real mistake.';
+  const why=$('#dwhy').value.trim();
+  const head=lineOk?'<p class="rv ok">✓ You found the wrong line</p>':`<p class="rv bad">✗ The mistake is on line ${dcur.bad.join(' and ')}</p>`;
+  const tail=(why?'':`<p class="grading">You didn't give a reason, so here's the explanation.</p>`)+`<div class="lab">What's wrong</div><p>${esc(dcur.ex)}</p><div class="lab">Fixed version</div><pre>${esc(dcur.fix)}</pre>`;
+  let verdict='';
+  if(why){
+    showRes(head+'<p class="grading">Checking your reason…</p>');
+    const s=await sampler();
+    if(s){try{const r=await s(spotPrompt(why),{modelTier:'quick'});const j=parseJ(r&&r.text);
+      if(j){const v=j.verdict==='correct'?['ok','Your reason: correct']:j.verdict==='partly'?['mid','Your reason: partly right']:['bad','Your reason: not quite'];verdict=`<p class="rv ${v[0]}">${v[1]}</p>`+(j.feedback?`<p>${esc(j.feedback)}</p>`:'')}}
+      catch(e){verdict=`<p class="grading">${e&&e.code==='rate_limited'?'Too many checks in a short time. ':''}Compare your reason with the explanation below.</p>`}}
+    else verdict='<p class="grading">Compare your reason with the explanation below.</p>';
+  }
+  showRes(head+verdict+tail);
+  record(lineOk);
+}
+$('#dcode').addEventListener('click',e=>{const b=e.target.closest('.ln');if(!b||ddone)return;dsel=+b.dataset.ln;document.querySelectorAll('#dcode .ln').forEach(x=>x.classList.toggle('sel',x===b));const h=$('#dhint');h.textContent=`Line ${dsel} selected. Add your reason, then press Check.`;h.classList.remove('warnh')});
+$('#dres').addEventListener('click',e=>{const b=e.target.closest('[data-self]');if(!b)return;record(b.dataset.self==='1');b.parentElement.outerHTML='<p class="grading">Noted.</p>'});
+$('#dcheck').addEventListener('click',()=>{pmode==='fill'?checkFill():checkSpot()});
+$('#dshow').addEventListener('click',()=>{if(ddone||pmode!=='fill')return;ddone=true;$('#dcheck').disabled=true;fillResult(null,null,true)});
+$('#dnext').addEventListener('click',()=>{nextD();(pmode==='fill'?$('#dans'):$('#dcode .ln'))?.focus()});
+$('#dans').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();checkFill()}});
+$('#dtopic').addEventListener('change',nextD);
+document.querySelector('.ptabs').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b)setMode(b.dataset.mode)});
+function closeP(){ov.hidden=true;$('#pr').focus()}
+$('#pr').addEventListener('click',()=>{ov.hidden=false;setMode(pmode);(pmode==='qa'?$('#ps'):pmode==='fill'?$('#dans'):$('#dcheck')).focus()});
+$('#ps').addEventListener('click',()=>{$('#pa').hidden=false;$('#ps').hidden=true;$('#pn').focus()});
+$('#pn').addEventListener('click',()=>{nextQ();$('#ps').focus()});
+$('#pclose').addEventListener('click',closeP);
+$('#po').addEventListener('click',()=>{if(!cur)return;const id=cur.id;ov.hidden=true;openSheet(id)});
+ov.addEventListener('click',e=>{if(e.target===ov)closeP()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(!sheet.hidden)closeSheet();else if(!ov.hidden)closeP()}
+  if(e.key==='/'&&!$('#v-learn').hidden&&document.activeElement!==input&&ov.hidden&&sheet.hidden){e.preventDefault();input.focus()}
+});
+/* ---------- router ---------- */
+function show(v){for(const id of ['v-learn','v-projects','v-project'])$('#'+id).hidden=id!==v;
+  $('#tab-learn').setAttribute('aria-current',v==='v-learn'?'page':'false');$('#tab-proj').setAttribute('aria-current',v==='v-learn'?'false':'page')}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(!sheet.hidden)closeSheet();
+  if(h==='projects'){show('v-projects');renderProjects();window.scrollTo(0,0)}
+  else if(projById[h]){show('v-project');renderProject(projById[h]);
+    if(pendingStage!=null){const el=document.getElementById('st-'+pendingStage);pendingStage=null;if(el)el.scrollIntoView({block:'start'})}else window.scrollTo(0,0)}
+  else{show('v-learn');render()}
+}
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
