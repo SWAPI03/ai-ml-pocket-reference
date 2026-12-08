@@ -6,18 +6,19 @@
 <title>AI ML Pocket Reference</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday study tool: calm, dense, quick to scan on a phone
-   IDEA a pocket field manual: colour-coded subject tabs, index cards, and worked build sheets
-   PICTURE subject tiles as solid colour fields with progress; each project drawn as a numbered route of stations
-   COLOUR deep navy ground in both themes; subject colours blue #3b4fd8, violet, teal, orange, pink, yellow #f7e463, red #e8452c, pale
-   TYPE Red Hat Display 800 for titles, Red Hat Text for reading, Red Hat Mono for code
+/* VOICE everyday study tool: quick to scan on a phone, with an anime feel
+   IDEA a pocket field manual drawn like an anime: night-sky header, manga panels, screentone, speech bubbles
+   PICTURE subject tiles as inked manga panels with halftone and HP-bar progress; projects as a numbered route of stations
+   COLOUR deep navy night sky; subject colours blue #3b4fd8, violet, teal, orange, pink, yellow #f7e463, red #e8452c, pale; sakura pink #ff8fc7 glow
+   TYPE Dela Gothic One for titles, Red Hat Text for reading, Red Hat Mono for code
    LAYOUT one column up to 960px; tiles 4 across on laptop, 2 on phone; sticky search; cards open in place, project concepts open in a sheet */
 :root{color-scheme:dark;--bg:#0b1433;--band:#070e27;--card:#111b42;--card2:#17235a;--line:#26346c;--ink:#eef1ff;--mute:#a9b3dc;--faint:#7f8ab8;--code:#060c22;--acc:#f7e463}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-html{scroll-padding-top:150px}
+html{-webkit-tap-highlight-color:transparent}
+html:has(#v-learn:not([hidden])){scroll-padding-top:150px}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 'Red Hat Text',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit}
 a{color:inherit}
@@ -32,6 +33,10 @@ h1{font:800 clamp(32px,6vw,48px)/1.05 'Red Hat Display',system-ui,sans-serif;let
 .tab b{font-weight:500;font-size:14px;opacity:.75}
 .tab[aria-current=page]{background:var(--bg);color:var(--ink);border-color:var(--line)}
 .view[hidden]{display:none}
+/* press feedback on touch */
+.tile,.pcard,.chip,.prac,.lbtn,.rel,.pbtns button,.selfm button,.ptabs button,.totop{transition:transform .08s ease-out}
+.tile:active,.pcard:active{transform:scale(.98)}
+.chip:active,.prac:active,.lbtn:active,.rel:active,.pbtns button:active,.selfm button:active,.ptabs button:active,.totop:active{transform:scale(.96)}
 /* learn: tiles */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding-top:22px}
 .tile{position:relative;display:flex;flex-direction:column;gap:2px;text-align:left;border:0;border-radius:16px;padding:14px 14px 12px;min-height:146px;background:var(--c);color:var(--k);cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);transition:transform .15s}
@@ -80,7 +85,7 @@ h1{font:800 clamp(32px,6vw,48px)/1.05 'Red Hat Display',system-ui,sans-serif;let
 .star.on svg path{fill:currentColor}
 .body{padding:2px 18px 18px 40px;border-top:1px solid var(--line);animation:in .18s ease-out}
 @keyframes in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-.sec{margin-top:16px}
+.sec{margin-top:20px}
 .lab{font-size:13px;font-weight:700;color:var(--c,var(--mute));margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .sec p{margin:0}
 .lead p{font-size:17px}
@@ -155,6 +160,7 @@ mark{background:color-mix(in srgb,var(--acc) 35%,transparent);color:inherit;bord
 .route button{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;background:none;border:0;cursor:pointer;text-align:center;padding:0}
 .route b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--bg);border:3px solid var(--c);font-weight:800;font-size:15px}
 .route span{font-size:13px;line-height:1.3;color:var(--mute)}
+.rcap{margin-top:12px}
 .route button:hover b{background:var(--c);color:var(--k)}
 .h3{font:800 26px/1.15 'Red Hat Display',sans-serif;letter-spacing:-.01em;margin:40px 0 12px}
 .brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
@@ -174,9 +180,12 @@ th{font-size:13px;color:var(--mute);font-weight:700}
 .stage li{margin:3px 0}
 .cc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 .cc>span{font-size:13px;font-weight:700;color:var(--mute);margin-right:2px}
-.gates td:last-child{white-space:nowrap;font-weight:700}
-.opt{columns:2 300px;column-gap:28px;padding-left:20px;margin:0}
-.opt li{margin:0 0 8px;break-inside:avoid}
+.gates td:last-child{font-weight:700}
+@media(min-width:601px){.gates td:last-child{white-space:nowrap}}
+.blist{columns:2 300px;column-gap:28px;list-style:none;padding:0;margin:0}
+.blist li{position:relative;padding-left:22px;margin:0 0 10px;break-inside:avoid}
+.blist li::before{content:'';position:absolute;left:3px;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--c)}
+.blist.bad li::before{background:#e8452c;border-radius:50%}
 .pitch{margin:0;background:var(--card);border-left:4px solid var(--c);border-radius:0 14px 14px 0;padding:18px 20px;font-size:17px}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
 summary{cursor:pointer;padding:14px 16px;font-weight:700;min-height:44px}
@@ -194,23 +203,25 @@ details p{margin:0;padding:0 16px 16px;color:var(--ink)}
 .pbtns button{height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-weight:500}
 .pbtns .main{background:var(--acc);color:#0b1433;border-color:var(--acc);font-weight:700}
 .sheethead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.phd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px}
-.ptabs{display:flex;gap:6px;flex-wrap:wrap}
-.ptabs button{min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-size:14px;font-weight:500;cursor:pointer}
-.ptabs button[aria-selected=true]{background:var(--ink);color:#0b1433;border-color:var(--ink)}
+.phd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.ptitle{font:800 22px/1.1 'Red Hat Display',sans-serif;letter-spacing:-.01em}
+.ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;margin-bottom:18px;background:var(--code);border:1px solid var(--line);border-radius:14px}
+.ptabs button{min-height:46px;padding:4px 6px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-size:14px;font-weight:700;line-height:1.2;text-align:center;cursor:pointer}
+.ptabs button:hover{color:var(--ink)}
+.ptabs button[aria-selected=true]{background:var(--acc);color:#0b1433}
 .drbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:14px;color:var(--mute)}
 #dtopic{height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font:15px 'Red Hat Text',sans-serif;padding:0 8px}
 #dscore{margin-left:auto;font-weight:700;color:var(--ink)}
 .dsc{font-size:17px;font-weight:500;margin:6px 0 12px}
 .blank{background:color-mix(in srgb,var(--acc) 28%,transparent);color:var(--acc);border-radius:4px;padding:0 4px;font-weight:700}
-#dcode pre{margin-bottom:12px}
+#dcode pre{margin-bottom:12px;white-space:pre-wrap;overflow-wrap:anywhere}
 #dans{width:100%;height:48px;font:16px 'Red Hat Mono',ui-monospace,monospace;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--code);color:var(--ink);margin:4px 0 12px}
 #dwhy{width:100%;font:16px/1.5 'Red Hat Text',sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--code);color:var(--ink);margin:4px 0 12px;resize:vertical}
 #dans:focus,#dwhy:focus{outline:none;border-color:var(--acc)}
-.lines{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:6px 0;overflow-x:auto;margin-bottom:10px}
-.ln{display:flex;gap:10px;min-width:100%;width:max-content;min-height:36px;align-items:center;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:2px 14px 2px 9px;cursor:pointer;font:13.5px/1.5 'Red Hat Mono',ui-monospace,monospace;color:#dfe5ff}
-.ln .no{color:var(--faint);min-width:1.4em;text-align:right;flex:none}
-.ln code{font:inherit;white-space:pre}
+.lines{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:6px 0;margin-bottom:10px}
+.ln{display:flex;gap:10px;width:100%;min-height:40px;align-items:flex-start;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:2px 14px 2px 9px;cursor:pointer;font:13.5px/1.5 'Red Hat Mono',ui-monospace,monospace;color:#dfe5ff}
+.ln .no{color:var(--faint);min-width:1.4em;text-align:right;flex:none;padding-top:7px}
+.ln code{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;padding:7px 0}
 .ln:hover{background:rgba(255,255,255,.05)}
 .ln.sel{background:color-mix(in srgb,var(--acc) 14%,transparent);border-left-color:var(--acc)}
 .ln.isbad{background:rgba(232,69,44,.2);border-left-color:#e8452c}
@@ -228,9 +239,16 @@ details p{margin:0;padding:0 16px 16px;color:var(--ink)}
 .selfm{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .selfm button{height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-weight:500}
 .pbtns button:disabled{opacity:.5;cursor:default}
+.totop{position:fixed;right:16px;bottom:18px;z-index:6;width:48px;height:48px;border-radius:50%;border:0;background:var(--acc);color:#0b1433;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.totop[hidden]{display:none}
+.totop svg{width:22px;height:22px}
 .x{width:44px;height:44px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-size:22px}
 #sheet .body{padding:0;border:0;animation:none}
 @media(max-width:600px){
+  .top{padding-top:20px}
+  h1{font-size:30px;margin-bottom:6px}
+  .lede{font-size:15px;line-height:1.5}
+  .tabs{margin-top:16px}
   .body{padding-left:16px;padding-right:16px}
   .prac{padding:0 12px}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -240,7 +258,10 @@ details p{margin:0;padding:0 16px 16px;color:var(--ink)}
   .mini{flex:1;max-width:60%}
   .stage{grid-template-columns:minmax(0,1fr)}
   .snum{position:static}
-  .route{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .route{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-left:calc(-1 * max(5vw,16px));margin-right:calc(-1 * max(5vw,16px));padding:0 max(5vw,16px) 4px}
+  .route::-webkit-scrollbar{display:none}
+  .route li{flex:0 0 118px;scroll-snap-align:start}
+  .rcap::after{content:' Swipe to see them all.'}
   .stk thead{display:none}
   .stk tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}
   .stk td{border:0;padding:3px 12px}
@@ -248,11 +269,100 @@ details p{margin:0;padding:0 16px 16px;color:var(--ink)}
   .ov{padding:0;align-items:end}
   .pc{max-height:92%;border-radius:18px 18px 0 0}
 }
-@media(prefers-reduced-motion:reduce){.body{animation:none}.tile,.pcard{transition:none}}
+@media(prefers-reduced-motion:reduce){.body{animation:none}.tile,.pcard,.chip,.prac,.lbtn,.rel,.pbtns button,.selfm button,.ptabs button,.totop{transition:none}.tile:active,.pcard:active{transform:none}}
+
+/* ---------- anime theme: night sky, manga panels, screentone, speech bubbles ---------- */
+:root{--sakura:#ff8fc7;--inkl:#040820;--disp:'Dela Gothic One','Red Hat Display',system-ui,sans-serif}
+body{background:radial-gradient(900px 520px at 100% 0,rgba(157,140,255,.13),transparent 65%),radial-gradient(700px 480px at 0 40%,rgba(255,143,199,.06),transparent 65%),var(--bg)}
+h1,.sh,.tn,.ptext h3,.phero h2,.h3,.stage h4,.pc h2,.ptitle,.pfield b,.snum{font-family:var(--disp);font-weight:400;letter-spacing:0}
+h1{font-size:clamp(28px,5.4vw,44px);line-height:1.12;text-shadow:3px 3px 0 var(--inkl),0 0 24px rgba(255,143,199,.35)}
+/* night-sky header with stars and a pink horizon glow */
+.top{position:relative;overflow:hidden;background:
+  radial-gradient(1.6px 1.6px at 8% 18%,#fff 50%,transparent 52%),radial-gradient(1.2px 1.2px at 22% 58%,#fff 50%,transparent 52%),
+  radial-gradient(1.8px 1.8px at 37% 12%,#fff 50%,transparent 52%),radial-gradient(1.1px 1.1px at 51% 44%,#cfd6ff 50%,transparent 52%),
+  radial-gradient(1.5px 1.5px at 64% 20%,#fff 50%,transparent 52%),radial-gradient(1.2px 1.2px at 78% 52%,#ffd6ec 50%,transparent 52%),
+  radial-gradient(1.7px 1.7px at 90% 30%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 96% 8%,#fff 50%,transparent 52%),
+  radial-gradient(1.2px 1.2px at 15% 82%,#cfd6ff 50%,transparent 52%),radial-gradient(1.3px 1.3px at 72% 78%,#fff 50%,transparent 52%),
+  linear-gradient(180deg,#050a22 0%,#141a4f 52%,#2e1d5e 100%)}
+.top::after{content:'';position:absolute;left:-20%;right:-20%;bottom:-90px;height:180px;background:radial-gradient(closest-side,rgba(255,143,199,.32),transparent);pointer-events:none}
+.top .wrap{position:relative;z-index:1}
+.top .wrap::before,.top .wrap::after{position:absolute;pointer-events:none;animation:twinkle 3.2s ease-in-out infinite}
+.top .wrap::before{content:'✦';right:2%;top:-6px;font-size:26px;color:var(--acc);text-shadow:0 0 12px rgba(247,228,99,.8)}
+.top .wrap::after{content:'✧';right:13%;top:38px;font-size:16px;color:var(--sakura);animation-delay:1.4s}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.jp{margin:0 0 6px;font:400 13px/1 var(--disp);color:var(--sakura);letter-spacing:.12em}
+.tab[aria-current=page]{box-shadow:inset 0 3px 0 var(--sakura)}
+/* subject tiles as inked manga panels with screentone */
+.tile{border:2.5px solid var(--inkl);border-radius:14px;box-shadow:4px 4px 0 var(--inkl);overflow:hidden;transition:transform .12s,box-shadow .12s}
+.tile::before{content:'';position:absolute;inset:0;background:radial-gradient(rgba(0,0,0,.2) 1.1px,transparent 1.4px) 0 0/7px 7px;-webkit-mask:linear-gradient(140deg,transparent 40%,#000 100%);mask:linear-gradient(140deg,transparent 40%,#000 100%);pointer-events:none}
+.tile>*{position:relative}
+.tile:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--inkl)}
+.tile:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--inkl)}
+.tile.on{outline:3px solid var(--sakura);outline-offset:3px}
+.tn{font-size:17px;line-height:1.2}
+/* progress as an anime HP bar */
+.tp span{height:8px;border-radius:2px;border:1.5px solid rgba(0,0,0,.35);background:rgba(0,0,0,.18)}
+.tp i{border-radius:0;background:repeating-linear-gradient(135deg,currentColor 0 5px,color-mix(in srgb,currentColor 65%,transparent) 5px 10px)}
+/* sparkle markers */
+.dot{border-radius:0;width:14px;height:14px;margin-top:5px;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.sh i{border-radius:0;width:18px;height:18px;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.done::before{content:'✦ '}
+/* concept cards: panel outline, glow when open */
+.card{border-width:1.5px;box-shadow:3px 3px 0 rgba(0,0,0,.4)}
+.card.open{border-color:color-mix(in srgb,var(--sakura) 55%,var(--line));box-shadow:0 0 0 1px rgba(255,143,199,.18),0 0 22px rgba(255,143,199,.12),4px 4px 0 rgba(0,0,0,.45)}
+/* "Remember it as" as a manga speech bubble */
+.sec.mem{position:relative;background:#fff8e1;border:2.5px solid var(--inkl);border-radius:20px;padding:12px 16px;box-shadow:4px 4px 0 var(--inkl);margin-bottom:18px}
+.sec.mem .lab{color:#9a6b00}
+.sec.mem p{color:#141a3a}
+.sec.mem::before,.sec.mem::after{content:'';position:absolute;clip-path:polygon(0 0,100% 0,12% 100%)}
+.sec.mem::before{left:30px;bottom:-17px;width:26px;height:17px;background:var(--inkl)}
+.sec.mem::after{left:33.5px;bottom:-11px;width:17px;height:12px;background:#fff8e1}
+/* interview question as a visual-novel text box */
+.qa{background:linear-gradient(180deg,rgba(20,26,79,.92),rgba(11,20,51,.96));border:2px solid color-mix(in srgb,var(--acc) 45%,var(--line));border-radius:12px;box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px rgba(247,228,99,.25),3px 3px 0 rgba(0,0,0,.4)}
+.qq::before,.qa>div:last-child::before{font-family:var(--disp);margin-right:8px}
+.qq::before{content:'Q';color:var(--acc)}
+.qa>div:last-child::before{content:'A';color:var(--sakura)}
+/* "Watch out" as caution tape */
+.warn{border-left:4px solid #e8452c;padding:10px 14px;border-radius:0 10px 10px 0;background:repeating-linear-gradient(-45deg,rgba(232,69,44,.09) 0 8px,transparent 8px 16px)}
+/* real-life example: the winning option pops */
+.opt.yes{border-width:2px;box-shadow:3px 3px 0 rgba(0,0,0,.4)}
+.out{border-left-color:var(--sakura)}
+/* buttons with ink outlines and hard shadows */
+.prac,.pbtns .main,.totop{border:2px solid var(--inkl);box-shadow:3px 3px 0 var(--inkl)}
+.prac:active,.pbtns .main:active,.totop:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--inkl)}
+.lbtn[aria-pressed=true]{box-shadow:3px 3px 0 var(--inkl)}
+.ptabs button[aria-selected=true]{box-shadow:2px 2px 0 var(--inkl)}
+.chip[aria-pressed=true]{box-shadow:2px 2px 0 var(--inkl)}
+/* projects: manga panels, focus lines on the hero */
+.pcard{border:2.5px solid var(--inkl);box-shadow:5px 5px 0 var(--inkl)}
+.pcard:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--inkl)}
+.pfield{position:relative;overflow:hidden}
+.pfield::before{content:'';position:absolute;inset:0;background:radial-gradient(rgba(0,0,0,.2) 1.1px,transparent 1.4px) 0 0/7px 7px;-webkit-mask:linear-gradient(140deg,transparent 35%,#000 100%);mask:linear-gradient(140deg,transparent 35%,#000 100%);pointer-events:none}
+.pfield>*{position:relative}
+.phero{position:relative;overflow:hidden;border:2.5px solid var(--inkl);box-shadow:5px 5px 0 var(--inkl)}
+.phero::before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 82% 18%,rgba(255,255,255,.17) 0 1.4deg,transparent 1.4deg 7deg);-webkit-mask:radial-gradient(circle at 82% 18%,transparent 14%,#000 75%);mask:radial-gradient(circle at 82% 18%,transparent 14%,#000 75%);pointer-events:none}
+.phero>*{position:relative}
+.route b{box-shadow:2px 2px 0 var(--inkl)}
+.snum{border:2px solid var(--inkl);box-shadow:3px 3px 0 var(--inkl)}
+.pitch{border-left-color:var(--sakura)}
+/* practice sheet */
+.pc{border:2.5px solid var(--inkl);box-shadow:0 0 0 1px rgba(255,143,199,.22),0 0 40px rgba(157,140,255,.18);background:linear-gradient(180deg,#141f4d,var(--card) 140px)}
+.jpt{font-size:13px;color:var(--sakura);vertical-align:3px;margin-left:4px}
+.rv.ok{display:inline-block;transform-origin:left center;animation:pop .4s cubic-bezier(.2,1.7,.45,1)}
+.rv.ok::after{content:' ✦';color:var(--sakura)}
+@keyframes pop{0%{transform:scale(.55);opacity:0}100%{transform:none;opacity:1}}
+@media(max-width:600px){
+  .jp{font-size:12px}
+  .tile{box-shadow:3px 3px 0 var(--inkl)}
+  .pcard,.phero{box-shadow:4px 4px 0 var(--inkl)}
+  .pc{box-shadow:0 0 0 1px rgba(255,143,199,.22),0 -10px 40px rgba(157,140,255,.2)}
+}
+@media(prefers-reduced-motion:reduce){.top .wrap::before,.top .wrap::after,.rv.ok{animation:none}.tile:hover,.pcard:hover{transform:none}}
 </style>
 </head>
 <body>
 <header class="top pad"><div class="wrap">
+  <p class="jp" lang="ja" aria-hidden="true">AI・機械学習 ポケット辞典</p>
   <h1>AI ML Pocket Reference</h1>
   <p class="lede">Learn the theory, the interview answers, Git and the commands, then see how they come together in three complete, production-grade builds.</p>
   <nav class="tabs" aria-label="Sections">
@@ -286,15 +396,17 @@ details p{margin:0;padding:0 16px 16px;color:var(--ink)}
 
 <section class="view pad" id="v-project" hidden><div class="wrap" id="proj"></div></section>
 
+<button class="totop" id="totop" type="button" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div class="ov" id="ov" hidden>
   <div class="pc" role="dialog" aria-modal="true" aria-label="Practice">
     <div class="phd">
-      <div class="ptabs" role="tablist" aria-label="Practice mode">
-        <button type="button" role="tab" data-mode="qa" aria-selected="true">Interview questions</button>
-        <button type="button" role="tab" data-mode="fill" aria-selected="false">Fill the gap</button>
-        <button type="button" role="tab" data-mode="spot" aria-selected="false">Spot the mistake</button>
-      </div>
+      <div class="ptitle">Practice <span class="jpt" lang="ja" aria-hidden="true">練習</span></div>
       <button class="x" type="button" id="pclose" aria-label="Close practice">×</button>
+    </div>
+    <div class="ptabs" role="tablist" aria-label="Practice mode">
+      <button type="button" role="tab" data-mode="qa" aria-selected="true">Interview questions</button>
+      <button type="button" role="tab" data-mode="fill" aria-selected="false">Fill the gap</button>
+      <button type="button" role="tab" data-mode="spot" aria-selected="false">Spot the mistake</button>
     </div>
     <div id="pqa">
       <div class="pm" id="pm"></div>
@@ -445,6 +557,7 @@ function renderProject(p){
   `<a class="back" href="#projects">← All projects</a>
   <div class="phero" style="${st}"><div class="ptag">${esc(p.tag)}</div><h2>${esc(p.title)}</h2><p>${esc(p.oneline)}</p><div class="stack">${p.stack.map(s=>`<span>${esc(s)}</span>`).join('')}</div></div>
   <ol class="route" style="${st}" aria-label="Build stages">${p.stages.map((s,i)=>`<li><button type="button" data-stage="${i}"><b>${i+1}</b><span>${esc(s.t)}</span></button></li>`).join('')}</ol>
+  <p class="gcap rcap">${p.stages.length} stages. Tap one to jump to it.</p>
   <h3 class="h3">The brief</h3>
   <div class="brief"><div class="box"><h4>Problem</h4><p>${esc(p.problem)}</p></div><div class="box"><h4>Users</h4><p>${esc(p.users)}</p><h4 style="margin-top:12px">Constraints</h4><ul>${p.constraints.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div></div>
   <h3 class="h3">How success is measured</h3>
@@ -455,15 +568,15 @@ function renderProject(p){
   <h3 class="h3">Build it, stage by stage</h3>
   ${p.stages.map((s,i)=>`<section class="stage" id="st-${i}" style="${st}"><div class="snum">${i+1}</div><div><h4>${esc(s.t)}</h4><p class="goal">${esc(s.goal)}</p><ul>${s.do.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>${s.code?`<div class="sec"><div class="lab"><span>Code</span><button class="copy" type="button" data-pcopy="${p.id}:${i}">Copy</button></div><pre>${esc(s.code)}</pre></div>`:''}<div class="cc"><span>Concepts used</span>${s.concepts.map(cchip).join('')}</div></div></section>`).join('')}
   <h3 class="h3">Release gates</h3>
-  <div class="tbl gates"><table><thead><tr><th>Check before every release</th><th>Must be</th></tr></thead><tbody>${p.gates.map(g=>`<tr><td>${esc(g[0])}</td><td>${esc(g[1])}</td></tr>`).join('')}</tbody></table></div>
+  <div class="tbl gates"><table class="stk"><thead><tr><th>Check before every release</th><th>Must be</th></tr></thead><tbody>${p.gates.map(g=>`<tr><td data-l="Check">${esc(g[0])}</td><td data-l="Must be">${esc(g[1])}</td></tr>`).join('')}</tbody></table></div>
   <h3 class="h3">What makes it production-grade</h3>
-  <ul class="opt">${p.optim.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>
+  <ul class="blist" style="${st}">${p.optim.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>
   <h3 class="h3">Explain it in 60 seconds</h3>
   <blockquote class="pitch" style="${st}">${esc(p.pitch)}</blockquote>
   <h3 class="h3">Interview questions on this build</h3>
   ${p.qa.map(x=>`<details><summary>${esc(x[0])}</summary><p>${esc(x[1])}</p></details>`).join('')}
   <h3 class="h3">Common mistakes</h3>
-  <ul class="opt">${p.mistakes.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>
+  <ul class="blist bad">${p.mistakes.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>
   <p class="note">Targets and thresholds are design goals for this build, not measured results. Tool versions change, so check library docs if an API call differs.</p>`;
 }
 /* ---------- card sheet ---------- */
@@ -541,16 +654,17 @@ function nextD(){
   $('#dmeta').textContent=`${topicName(dcur.tp)}, ${left} of ${all.length} not yet solved`;
   $('#dsc').textContent=dcur.sc;
   if(pmode==='fill'){
-    $('#dcode').innerHTML=`<pre>${esc(dcur.code).replace(/_{4,}/g,'<span class="blank">____</span>')}</pre>`;
+    $('#dcode').innerHTML=`<pre>${brk(esc(dcur.code)).replace(/_{4,}/g,'<span class="blank">____</span>')}</pre>`;
     $('#dfill').hidden=false;$('#dspot').hidden=true;$('#dans').value='';$('#dshow').hidden=false;
   }else{
-    $('#dcode').innerHTML=`<div class="lines">${dcur.code.split('\n').map((l,i)=>`<button type="button" class="ln" data-ln="${i+1}"><span class="no">${i+1}</span><code>${esc(l)||' '}</code></button>`).join('')}</div>`;
+    $('#dcode').innerHTML=`<div class="lines">${dcur.code.split('\n').map((l,i)=>`<button type="button" class="ln" data-ln="${i+1}"><span class="no">${i+1}</span><code>${brk(esc(l))||' '}</code></button>`).join('')}</div>`;
     $('#dfill').hidden=true;$('#dspot').hidden=false;$('#dwhy').value='';$('#dshow').hidden=true;
     const h=$('#dhint');h.textContent="Tap the line that's wrong.";h.classList.remove('warnh');
   }
   const r=$('#dres');r.hidden=true;r.innerHTML='';$('#dcheck').disabled=false;
   updScore();
 }
+const brk=h=>h.replace(/([.,(=\/])/g,'$1<wbr>');
 function showRes(h){const r=$('#dres');r.innerHTML=h;r.hidden=false}
 function record(ok){const s=dscore[pmode];s[1]++;if(ok){s[0]++;solved.add(dcur.id);LS.set('aimlref.drills.v1',[...solved])}updScore()}
 function norm(s,ci){s=String(s).trim().replace(/\s+/g,' ').replace(/"/g,"'").replace(/;\s*$/,'').replace(/\s*([=,()\[\]{}:])\s*/g,'$1');return ci?s.toLowerCase():s}
@@ -643,6 +757,10 @@ function route(){
     if(pendingStage!=null){const el=document.getElementById('st-'+pendingStage);pendingStage=null;if(el)el.scrollIntoView({block:'start'})}else window.scrollTo(0,0)}
   else{show('v-learn');render()}
 }
+const totop=$('#totop');
+let lastY=scrollY;
+addEventListener('scroll',()=>{const y=scrollY,d=y-lastY;if(y<1200)totop.hidden=true;else if(d<-8)totop.hidden=false;else if(d>8)totop.hidden=true;if(Math.abs(d)>8)lastY=y},{passive:true});
+totop.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});document.querySelector('.tab[aria-current=page]')?.focus({preventScroll:true})});
 addEventListener('hashchange',route);
 route();
 }
