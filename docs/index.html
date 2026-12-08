@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI ML Pocket Reference</title>
+<meta name="claude:search" content="A phone-first study reference for AI and machine learning: 202 concept cards with real-life examples, Git and command cheat sheets, three end-to-end project walkthroughs and scenario-based coding drills. Progress shows as constellations in an anime-style night sky over a city, with XP ranks from F to SSS. Also works as a flashcard deck, interview prep guide and study tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday study tool: quick to scan on a phone, with an anime feel
-   IDEA a pocket field manual drawn like an anime: night-sky header, manga panels, screentone, speech bubbles
-   PICTURE subject tiles as inked manga panels with halftone and HP-bar progress; projects as a numbered route of stations
-   COLOUR deep navy night sky; subject colours blue #3b4fd8, violet, teal, orange, pink, yellow #f7e463, red #e8452c, pale; sakura pink #ff8fc7 glow
+/* VOICE everyday study tool with an anime soul: a night you fill with stars as you learn
+   IDEA an anime night sky over a sleeping city; each subject is a constellation, each card one star that lights up when learned
+   PICTURE a live canvas sky across the whole header: 9 constellations (202 stars), lines forming between lit stars, a city skyline below
+   COLOUR night blues #050920 to #2d4a86 with a sakura horizon glow; star yellow #f7e463 and sakura #ff8fc7; subject colours light each constellation
    TYPE Dela Gothic One for titles, Red Hat Text for reading, Red Hat Mono for code
-   LAYOUT one column up to 960px; tiles 4 across on laptop, 2 on phone; sticky search; cards open in place, project concepts open in a sheet */
+   LAYOUT laptop: title left, rank HUD right, constellations 5 over 4 under; phone: title, rank, constellations 3 by 3; tabs on the skyline; list below */
 :root{color-scheme:dark;--bg:#0b1433;--band:#070e27;--card:#111b42;--card2:#17235a;--line:#26346c;--ink:#eef1ff;--mute:#a9b3dc;--faint:#7f8ab8;--code:#060c22;--acc:#f7e463}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -25,30 +26,16 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .wrap{max-width:960px;margin:0 auto}
 .pad{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.top{background:var(--band);padding-top:26px;padding-bottom:0}
 h1{font:800 clamp(32px,6vw,48px)/1.05 'Red Hat Display',system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
-.lede{color:var(--mute);margin:0;max-width:64ch}
 .tabs{display:flex;gap:6px;margin-top:20px}
 .tab{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px 12px 0 0;text-decoration:none;color:var(--mute);font-weight:700;border:1px solid transparent;border-bottom:0}
 .tab b{font-weight:500;font-size:14px;opacity:.75}
 .tab[aria-current=page]{background:var(--bg);color:var(--ink);border-color:var(--line)}
 .view[hidden]{display:none}
 /* press feedback on touch */
-.tile,.pcard,.chip,.prac,.lbtn,.rel,.pbtns button,.selfm button,.ptabs button,.totop{transition:transform .08s ease-out}
-.tile:active,.pcard:active{transform:scale(.98)}
+.pcard,.chip,.prac,.lbtn,.rel,.pbtns button,.selfm button,.ptabs button,.totop{transition:transform .08s ease-out}
+.pcard:active{transform:scale(.98)}
 .chip:active,.prac:active,.lbtn:active,.rel:active,.pbtns button:active,.selfm button:active,.ptabs button:active,.totop:active{transform:scale(.96)}
-/* learn: tiles */
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding-top:22px}
-.tile{position:relative;display:flex;flex-direction:column;gap:2px;text-align:left;border:0;border-radius:16px;padding:14px 14px 12px;min-height:146px;background:var(--c);color:var(--k);cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);transition:transform .15s}
-.tile:hover{transform:translateY(-2px)}
-.tile.on{outline:3px solid var(--ink);outline-offset:2px}
-.tn{font:800 18px/1.15 'Red Hat Display',sans-serif;letter-spacing:-.01em}
-.tc{font-size:14px;font-weight:700;opacity:.8}
-.tg{font-size:13px;line-height:1.35;opacity:.8;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tp{margin-top:auto;padding-top:10px}
-.tp span{display:block;height:6px;border-radius:3px;background:rgba(0,0,0,.2);overflow:hidden}
-.tp i{display:block;height:100%;background:currentColor;border-radius:3px}
-.tp small{font-size:13px;font-weight:500;opacity:.85}
 /* learn: sticky search */
 .sticky{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:18px;padding-top:12px;padding-bottom:10px}
 .search{display:flex;gap:8px}
@@ -245,14 +232,10 @@ details p{margin:0;padding:0 16px 16px;color:var(--ink)}
 .x{width:44px;height:44px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-size:22px}
 #sheet .body{padding:0;border:0;animation:none}
 @media(max-width:600px){
-  .top{padding-top:20px}
   h1{font-size:30px;margin-bottom:6px}
-  .lede{font-size:15px;line-height:1.5}
   .tabs{margin-top:16px}
   .body{padding-left:16px;padding-right:16px}
   .prac{padding:0 12px}
-  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tile{min-height:136px}
   .pcard{grid-template-columns:minmax(0,1fr)}
   .pfield{flex-direction:row;align-items:center}
   .mini{flex:1;max-width:60%}
@@ -269,40 +252,15 @@ details p{margin:0;padding:0 16px 16px;color:var(--ink)}
   .ov{padding:0;align-items:end}
   .pc{max-height:92%;border-radius:18px 18px 0 0}
 }
-@media(prefers-reduced-motion:reduce){.body{animation:none}.tile,.pcard,.chip,.prac,.lbtn,.rel,.pbtns button,.selfm button,.ptabs button,.totop{transition:none}.tile:active,.pcard:active{transform:none}}
+@media(prefers-reduced-motion:reduce){.body{animation:none}.pcard,.chip,.prac,.lbtn,.rel,.pbtns button,.selfm button,.ptabs button,.totop{transition:none}.pcard:active{transform:none}}
 
 /* ---------- anime theme: night sky, manga panels, screentone, speech bubbles ---------- */
 :root{--sakura:#ff8fc7;--inkl:#040820;--disp:'Dela Gothic One','Red Hat Display',system-ui,sans-serif}
 body{background:radial-gradient(900px 520px at 100% 0,rgba(157,140,255,.13),transparent 65%),radial-gradient(700px 480px at 0 40%,rgba(255,143,199,.06),transparent 65%),var(--bg)}
-h1,.sh,.tn,.ptext h3,.phero h2,.h3,.stage h4,.pc h2,.ptitle,.pfield b,.snum{font-family:var(--disp);font-weight:400;letter-spacing:0}
+h1,.sh,.ptext h3,.phero h2,.h3,.stage h4,.pc h2,.ptitle,.pfield b,.snum{font-family:var(--disp);font-weight:400;letter-spacing:0}
 h1{font-size:clamp(28px,5.4vw,44px);line-height:1.12;text-shadow:3px 3px 0 var(--inkl),0 0 24px rgba(255,143,199,.35)}
-/* night-sky header with stars and a pink horizon glow */
-.top{position:relative;overflow:hidden;background:
-  radial-gradient(1.6px 1.6px at 8% 18%,#fff 50%,transparent 52%),radial-gradient(1.2px 1.2px at 22% 58%,#fff 50%,transparent 52%),
-  radial-gradient(1.8px 1.8px at 37% 12%,#fff 50%,transparent 52%),radial-gradient(1.1px 1.1px at 51% 44%,#cfd6ff 50%,transparent 52%),
-  radial-gradient(1.5px 1.5px at 64% 20%,#fff 50%,transparent 52%),radial-gradient(1.2px 1.2px at 78% 52%,#ffd6ec 50%,transparent 52%),
-  radial-gradient(1.7px 1.7px at 90% 30%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 96% 8%,#fff 50%,transparent 52%),
-  radial-gradient(1.2px 1.2px at 15% 82%,#cfd6ff 50%,transparent 52%),radial-gradient(1.3px 1.3px at 72% 78%,#fff 50%,transparent 52%),
-  linear-gradient(180deg,#050a22 0%,#141a4f 52%,#2e1d5e 100%)}
-.top::after{content:'';position:absolute;left:-20%;right:-20%;bottom:-90px;height:180px;background:radial-gradient(closest-side,rgba(255,143,199,.32),transparent);pointer-events:none}
-.top .wrap{position:relative;z-index:1}
-.top .wrap::before,.top .wrap::after{position:absolute;pointer-events:none;animation:twinkle 3.2s ease-in-out infinite}
-.top .wrap::before{content:'✦';right:2%;top:-6px;font-size:26px;color:var(--acc);text-shadow:0 0 12px rgba(247,228,99,.8)}
-.top .wrap::after{content:'✧';right:13%;top:38px;font-size:16px;color:var(--sakura);animation-delay:1.4s}
-@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
 .jp{margin:0 0 6px;font:400 13px/1 var(--disp);color:var(--sakura);letter-spacing:.12em}
 .tab[aria-current=page]{box-shadow:inset 0 3px 0 var(--sakura)}
-/* subject tiles as inked manga panels with screentone */
-.tile{border:2.5px solid var(--inkl);border-radius:14px;box-shadow:4px 4px 0 var(--inkl);overflow:hidden;transition:transform .12s,box-shadow .12s}
-.tile::before{content:'';position:absolute;inset:0;background:radial-gradient(rgba(0,0,0,.2) 1.1px,transparent 1.4px) 0 0/7px 7px;-webkit-mask:linear-gradient(140deg,transparent 40%,#000 100%);mask:linear-gradient(140deg,transparent 40%,#000 100%);pointer-events:none}
-.tile>*{position:relative}
-.tile:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--inkl)}
-.tile:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--inkl)}
-.tile.on{outline:3px solid var(--sakura);outline-offset:3px}
-.tn{font-size:17px;line-height:1.2}
-/* progress as an anime HP bar */
-.tp span{height:8px;border-radius:2px;border:1.5px solid rgba(0,0,0,.35);background:rgba(0,0,0,.18)}
-.tp i{border-radius:0;background:repeating-linear-gradient(135deg,currentColor 0 5px,color-mix(in srgb,currentColor 65%,transparent) 5px 10px)}
 /* sparkle markers */
 .dot{border-radius:0;width:14px;height:14px;margin-top:5px;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
 .sh i{border-radius:0;width:18px;height:18px;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
@@ -353,11 +311,10 @@ h1{font-size:clamp(28px,5.4vw,44px);line-height:1.12;text-shadow:3px 3px 0 var(-
 @keyframes pop{0%{transform:scale(.55);opacity:0}100%{transform:none;opacity:1}}
 @media(max-width:600px){
   .jp{font-size:12px}
-  .tile{box-shadow:3px 3px 0 var(--inkl)}
   .pcard,.phero{box-shadow:4px 4px 0 var(--inkl)}
   .pc{box-shadow:0 0 0 1px rgba(255,143,199,.22),0 -10px 40px rgba(157,140,255,.2)}
 }
-@media(prefers-reduced-motion:reduce){.top .wrap::before,.top .wrap::after,.rv.ok{animation:none}.tile:hover,.pcard:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.rv.ok{animation:none}.pcard:hover{transform:none}}
 
 /* ---------- ranks ---------- */
 .rankbar{display:flex;align-items:center;gap:14px;width:100%;max-width:520px;margin:16px 0 0;padding:10px 12px 10px 10px;border-radius:16px;border:2px solid var(--inkl);background:linear-gradient(135deg,rgba(20,26,79,.9),rgba(46,29,94,.9));box-shadow:3px 3px 0 var(--inkl),inset 0 0 0 1px rgba(255,143,199,.22);cursor:pointer;text-align:left;color:var(--ink);transition:transform .08s ease-out}
@@ -426,22 +383,69 @@ h1{font-size:clamp(28px,5.4vw,44px);line-height:1.12;text-shadow:3px 3px 0 var(-
 @keyframes rise{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
 @media(max-width:600px){.rankbar{max-width:none;margin-top:14px}}
 @media(prefers-reduced-motion:reduce){.xpt.show{animation:none;opacity:1}.rankup.go *{animation:none !important}.rankbar{transition:none}}
+
+/* ---------- the night-sky scene ---------- */
+.scene{position:relative;overflow:hidden;background:radial-gradient(70% 38% at 50% 100%,rgba(255,143,199,.38),rgba(255,143,199,0) 70%),radial-gradient(40% 30% at 86% 0,rgba(103,183,255,.16),transparent 70%),linear-gradient(180deg,#050920 0%,#0a1640 36%,#14306a 70%,#2b4a8a 92%)}
+.scene>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.scene>.pad{position:relative;z-index:1}
+.hud{display:flex;justify-content:space-between;align-items:flex-start;gap:14px 24px;padding-top:26px;flex-wrap:wrap}
+.brand{flex:1 1 380px}
+.brand h1{margin:0}
+.lede{margin:8px 0 0;color:#c6cff2;font-size:15px;line-height:1.5;max-width:50ch}
+.hud .rankbar{flex:0 1 380px;width:auto;max-width:none;margin:4px 0 0;background:rgba(8,14,44,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.cons{position:relative;height:clamp(300px,32vw,330px);margin-top:18px}
+.con{position:absolute;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;padding:0 4px 6px;background:none;border:0;border-radius:16px;color:#eef1ff;cursor:pointer;text-align:center}
+.con b{font:400 14px/1.2 var(--disp);text-shadow:0 0 6px #050920,0 1px 2px #050920}
+.con small{font-size:12.5px;color:#b9c3ee;text-shadow:0 0 6px #050920}
+.con:hover small{color:#eef1ff}
+.con[aria-pressed=true]{background:radial-gradient(closest-side,rgba(255,255,255,.08),rgba(255,255,255,0))}
+.con[aria-pressed=true] b{color:var(--acc)}
+.con[aria-pressed=true] small{color:var(--acc)}
+.con:focus-visible{outline:2px solid var(--acc);outline-offset:-4px}
+.skycap{margin:6px 0 0;font-size:13.5px;color:#c6cff2;text-shadow:0 0 6px #050920}
+.skycap b{color:var(--acc);font-family:var(--disp);font-weight:400}
+.scene .tabs{margin-top:34px}
+.scene .tab{color:#c6cff2}
+.scene.compact .cons,.scene.compact .skycap{display:none}
+.scene.compact .lede{display:none}
+.scene.compact .tabs{margin-top:22px}
+.card.open{box-shadow:0 0 0 1px rgba(255,143,199,.18),0 0 26px rgba(103,183,255,.12),4px 4px 0 rgba(0,0,0,.45)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+@media(max-width:600px){
+  .hud{padding-top:20px}
+  .brand{flex-basis:100%}
+  .hud .rankbar{flex:1 1 100%;margin-top:0}
+  .lede{display:none}
+  .cons{height:372px;margin-top:10px}
+  .con b{font-size:12.5px}
+  .con small{font-size:12px}
+  .skycap{font-size:13px}
+  .scene .tabs{margin-top:30px}
+}
 </style>
 </head>
 <body>
-<header class="top pad"><div class="wrap">
-  <p class="jp" lang="ja" aria-hidden="true">AI・機械学習 ポケット辞典</p>
-  <h1>AI ML Pocket Reference</h1>
-  <p class="lede">Learn the theory, the interview answers, Git and the commands, then see how they come together in three complete, production-grade builds.</p>
-  <button class="rankbar" id="rankbar" type="button" aria-haspopup="dialog"></button>
-  <nav class="tabs" aria-label="Sections">
-    <a class="tab" id="tab-learn" href="#learn">Learn <b id="tabn"></b></a>
-    <a class="tab" id="tab-proj" href="#projects">Projects <b>3 builds</b></a>
-  </nav>
-</div></header>
+<header class="scene" id="scene">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="pad"><div class="wrap">
+    <div class="hud">
+      <div class="brand">
+        <p class="jp" lang="ja" aria-hidden="true">AI・機械学習 ポケット辞典</p>
+        <h1>AI ML Pocket Reference</h1>
+        <p class="lede">Theory, interview answers, Git and commands, then three complete production builds.</p>
+      </div>
+      <button class="rankbar" id="rankbar" type="button" aria-haspopup="dialog"></button>
+    </div>
+    <div class="cons" id="cons" role="group" aria-label="Subjects: tap a constellation to study it"></div>
+    <p class="skycap" id="skycap"></p>
+    <nav class="tabs" aria-label="Sections">
+      <a class="tab" id="tab-learn" href="#learn">Learn <b id="tabn"></b></a>
+      <a class="tab" id="tab-proj" href="#projects">Projects <b>3 builds</b></a>
+    </nav>
+  </div></div>
+</header>
 
 <section class="view" id="v-learn">
-  <div class="pad"><div class="wrap"><div class="tiles" id="tiles"></div></div></div>
   <div class="sticky pad"><div class="wrap">
     <div class="search">
       <div class="field">
@@ -534,9 +538,9 @@ const catById=Object.fromEntries(CATS.map(c=>[c.id,c]));
 const projById=Object.fromEntries(PROJECTS.map(p=>[p.id,p]));
 CARDS.forEach(c=>{c.hay=[c.t,c.k,c.s,c.w,c.an,c.h,c.u,c.x,c.m,c.q,c.a,c.p,c.g,c.sc?c.sc[0]+' '+c.sc[1].map(o=>o[0]+' '+o[2]).join(' ')+' '+c.sc[2]:''].filter(Boolean).join(' ').toLowerCase();c.tl=c.t.toLowerCase();c.kl=(c.k||'').toLowerCase();c.sl=c.s.toLowerCase()});
 const $=s=>document.querySelector(s);
-const list=$('#list'),tiles=$('#tiles'),chips=$('#chips'),count=$('#count'),input=$('#q'),clr=$('#clr'),collapse=$('#collapse');
+const list=$('#list'),chips=$('#chips'),count=$('#count'),input=$('#q'),clr=$('#clr'),collapse=$('#collapse');
 let cat='all',q='',open=new Set(),pendingStage=null;
-const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.5l-5.4 2.9 1.2-5.9-4.4-4.1 6-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.8h11v16.4l-5.5-4-5.5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
 const nIn=id=>CARDS.filter(c=>c.c===id).length;
 const lIn=id=>CARDS.filter(c=>c.c===id&&learned.has(c.id)).length;
 const terms=()=>q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -557,11 +561,6 @@ function pool(){
   return r;
 }
 /* ---------- learn view ---------- */
-function renderTiles(){
-  tiles.innerHTML=CATS.map(c=>{const n=nIn(c.id),l=lIn(c.id);
-    return `<button class="tile${cat===c.id?' on':''}" type="button" data-cat="${c.id}" style="--c:${c.color};--k:${c.ink}" aria-pressed="${cat===c.id}"><span class="tn">${esc(c.name)}</span><span class="tc">${n} cards</span><span class="tg">${esc(c.groups.join(', '))}</span><span class="tp"><span><i style="width:${n?Math.round(l/n*100):0}%"></i></span><small>${l} of ${n} learned</small></span></button>`}).join('');
-  $('#tabn').textContent=CARDS.length+' cards';
-}
 function renderChips(){
   const all=[{id:'all',name:'All',n:CARDS.length},...CATS.map(c=>({id:c.id,name:c.name,n:nIn(c.id),color:c.color})),{id:'saved',name:'Saved',n:saved.size}];
   chips.innerHTML=all.map(c=>`<button class="chip" type="button" data-cat="${c.id}" aria-pressed="${cat===c.id}">${c.color?`<i style="background:${c.color}"></i>`:''}${esc(c.name)} <b>${c.n}</b></button>`).join('');
@@ -619,7 +618,7 @@ function render(){
   }
   list.innerHTML=r.length?html:`<div class="empty">${cat==='saved'&&!ts.length?'No saved cards yet. Tap the star on any card to keep it here.':'Nothing matches “'+esc(q)+'”. Try a shorter word or choose All.'}</div>`;
   clr.hidden=!q;collapse.hidden=!open.size;
-  renderTiles();renderChips();
+  renderSky();renderChips();
 }
 function refreshCard(id){
   const el=document.getElementById(id),c=byId[id];
@@ -677,7 +676,7 @@ function copyText(btn,text){
   try{navigator.clipboard.writeText(text).then(()=>done('Copied'),()=>done('Select and copy'))}catch(err){done('Select and copy')}
 }
 function afterToggle(id){
-  if(!$('#v-learn').hidden){if(cat==='saved')render();else{refreshCard(id);renderTiles();renderChips()}}
+  if(!$('#v-learn').hidden){if(cat==='saved')render();else{refreshCard(id);renderSky();renderChips()}}
   if(sheetId){const keep=shc.scrollTop;openSheet(sheetId);shc.scrollTop=keep}
 }
 document.addEventListener('click',e=>{
@@ -686,13 +685,13 @@ document.addEventListener('click',e=>{
   const d=t.dataset;
   if(d.id){open.has(d.id)?open.delete(d.id):open.add(d.id);refreshCard(d.id)}
   else if(d.star){saved.has(d.star)?saved.delete(d.star):saved.add(d.star);LS.set('aimlref.saved.v1',[...saved]);afterToggle(d.star)}
-  else if(d.learn){const had=learned.has(d.learn);had?learned.delete(d.learn):learned.add(d.learn);LS.set('aimlref.learned.v1',[...learned]);afterToggle(d.learn);xpChanged(had?-RK.learn:RK.learn)}
+  else if(d.learn){const had=learned.has(d.learn);had?learned.delete(d.learn):learned.add(d.learn);LS.set('aimlref.learned.v1',[...learned]);afterToggle(d.learn);if(!had)igniteStar(d.learn);xpChanged(had?-RK.learn:RK.learn)}
   else if(d.copy){copyText(t,byId[d.copy].x)}
   else if(d.pcopy){const [pid,i]=d.pcopy.split(':');copyText(t,projById[pid].stages[+i].code)}
   else if(d.sheet){openSheet(d.sheet)}
   else if(d.goto){const [pid,i]=d.goto.split(':');closeSheet();pendingStage=+i;location.hash=pid}
   else if(d.stage!==undefined){const el=document.getElementById('st-'+d.stage);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
-  else if(d.cat){cat=(cat===d.cat&&t.classList.contains('tile'))?'all':d.cat;render();if(t.classList.contains('tile'))$('#v-learn .sticky').scrollIntoView({block:'start'})}
+  else if(d.cat){const con=t.classList.contains('con');cat=(cat===d.cat&&con)?'all':d.cat;render();if(con)$('#v-learn .sticky').scrollIntoView({block:'start',behavior:RM.matches?'auto':'smooth'})}
   else if('close' in d){closeSheet()}
 });
 input.addEventListener('input',()=>{q=input.value.trim();render()});
@@ -873,8 +872,90 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){if(!$('#rankup').hidden)closeRU();else if(!sheet.hidden)closeSheet();else if(!ov.hidden)closeP()}
   if(e.key==='/'&&!$('#v-learn').hidden&&document.activeElement!==input&&ov.hidden&&sheet.hidden){e.preventDefault();input.focus()}
 });
+/* ---------- night sky: one constellation per subject, one star per card ---------- */
+const scene=$('#scene'),sky=$('#sky'),cons=$('#cons'),RM=matchMedia('(prefers-reduced-motion: reduce)');
+let seedV=1;const rand=()=>(seedV=seedV*16807%2147483647)/2147483647;
+const starCol=c=>c.id==='ml'?'#8c9bff':c.id==='ops'?'#ff8a73':c.color;
+const CON=CATS.map((c,ci)=>{
+  const ids=CARDS.filter(x=>x.c===c.id).map(x=>x.id),n=ids.length,pts=[];
+  seedV=7919*(ci+3);let md=0.8*Math.sqrt(Math.PI/n),fails=0;
+  while(pts.length<n){const a=rand()*Math.PI*2,r=Math.sqrt(rand()),q=[Math.cos(a)*r,Math.sin(a)*r];
+    if(pts.every(o=>Math.hypot(o[0]-q[0],o[1]-q[1])>md)){pts.push(q);fails=0}else if(++fails>300){md*=0.9;fails=0}}
+  const edges=[],inT=[0],rest=new Set(pts.map((_,i)=>i).slice(1));
+  while(rest.size){let b=null;for(const i of inT)for(const j of rest){const d=Math.hypot(pts[i][0]-pts[j][0],pts[i][1]-pts[j][1]);if(!b||d<b[2])b=[i,j,d]}edges.push(b);inT.push(b[1]);rest.delete(b[1])}
+  return {c,ids,pts,edges,col:starCol(c),idx:Object.fromEntries(ids.map((id,i)=>[id,i]))};
+});
+const glow={};
+function sprite(col){if(glow[col])return glow[col];const g=document.createElement('canvas');g.width=g.height=64;const x=g.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,'#ffffff');gr.addColorStop(.14,col);gr.addColorStop(.4,col+'55');gr.addColorStop(1,col+'00');x.fillStyle=gr;x.fillRect(0,0,64,64);return glow[col]=g}
+let W=0,H=0,dpr=1,far=[],city=[],wins=[],lay=[],hoverCat=null,shoot=null,nextShoot=0;
+const ignite=new Map();
+function layout(){
+  dpr=Math.min(2,devicePixelRatio||1);W=scene.clientWidth;H=scene.clientHeight;
+  sky.width=Math.round(W*dpr);sky.height=Math.round(H*dpr);
+  seedV=4242;far=[];const nf=Math.min(240,Math.round(W*H/2400));
+  for(let i=0;i<nf;i++)far.push({x:rand()*W,y:rand()*H*0.86,s:rand()<.12?1.7:1,a:.25+rand()*.5,sp:.0008+rand()*.0022,ph:rand()*6.3});
+  seedV=1337;city=[];wins=[];
+  for(const [layer,hMin,hMax,col] of [[0,26,64,'#14245a'],[1,12,40,'#0b1433']]){let x=-10;
+    while(x<W+10){const w=16+rand()*34,h=(hMin+rand()*(hMax-hMin))*(W<600?.8:1);city.push([x,H-h,w,h,col]);
+      if(layer===0)for(let wy=H-h+6;wy<H-14;wy+=8)for(let wx=x+4;wx<x+w-4;wx+=7)if(rand()<.16)wins.push([wx,wy,.35+rand()*.55]);
+      x+=w+(rand()<.3?3:0)}}
+  lay=[];
+  if(!scene.classList.contains('compact')&&cons.offsetParent){
+    const sr=scene.getBoundingClientRect(),cr=cons.getBoundingClientRect(),ox=cr.left-sr.left,oy=cr.top-sr.top,cw=cr.width,ch=cr.height;
+    const cols=cw>=640?5:3,rows=cols===5?2:3,cellW=cw/cols,cellH=ch/rows,lab=cols===5?48:56;
+    CON.forEach((k,i)=>{let row,col,x0;
+      if(cols===5){row=i<5?0:1;col=i<5?i:i-5;x0=col*cellW+(row?cellW/2:0)}else{row=Math.floor(i/3);col=i%3;x0=col*cellW}
+      const y0=row*cellH,r=Math.min(cellW*.36,(cellH-lab)*.44);
+      lay[i]={cx:ox+x0+cellW/2,cy:oy+y0+(cellH-lab)/2+2,r,box:[x0,y0,cellW,cellH]}});
+  }
+  placeCons();
+}
+function placeCons(){
+  cons.innerHTML=CON.map((k,i)=>{const L=lay[i];if(!L)return '';const lit=k.ids.filter(id=>learned.has(id)).length;
+    return `<button class="con" type="button" data-cat="${k.c.id}" aria-pressed="${cat===k.c.id}" style="left:${L.box[0]}px;top:${L.box[1]}px;width:${L.box[2]}px;height:${L.box[3]}px"><b>${esc(k.c.name)}</b><small>${lit} of ${k.ids.length} lit</small></button>`}).join('');
+}
+function renderSky(){
+  const lit=CARDS.filter(c=>learned.has(c.id)).length;
+  $('#skycap').innerHTML=`<b>${lit}</b> of ${CARDS.length} stars lit. Each card is a star: mark it as learned and it lights up. Tap a constellation to study it.`;
+  $('#tabn').textContent=CARDS.length+' cards';
+  placeCons();
+  if(RM.matches)draw(0);else kick();
+}
+function igniteStar(id){ignite.set(id,performance.now());kick()}
+function draw(t){
+  const x=sky.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
+  for(const f of far){x.globalAlpha=Math.max(.08,Math.min(1,f.a+(t?.32*Math.sin(t*f.sp+f.ph):0)));x.fillStyle='#ffffff';x.fillRect(f.x,f.y,f.s,f.s)}
+  if(shoot){const p=(t-shoot.t0)/750;if(p>1||!t)shoot=null;else{const hx=shoot.x+shoot.dx*p,hy=shoot.y+shoot.dy*p,g=x.createLinearGradient(hx,hy,hx-shoot.dx*.25,hy-shoot.dy*.25);
+    g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');x.globalAlpha=1-p*.6;x.strokeStyle=g;x.lineWidth=1.6;x.beginPath();x.moveTo(hx,hy);x.lineTo(hx-shoot.dx*.25,hy-shoot.dy*.25);x.stroke()}}
+  else if(t&&t>nextShoot&&!RM.matches){if(nextShoot)shoot={t0:t,x:W*(.1+Math.random()*.5),y:H*(.04+Math.random()*.2),dx:W*.28,dy:H*.16};nextShoot=t+7000+Math.random()*9000}
+  CON.forEach((k,i)=>{const L=lay[i];if(!L)return;const on=cat===k.c.id||hoverCat===k.c.id,s=Math.max(.8,Math.min(1.25,L.r/60));
+    const P=k.pts.map(p=>[L.cx+p[0]*L.r,L.cy+p[1]*L.r]),lit=k.ids.map(id=>learned.has(id));
+    x.lineWidth=1;x.strokeStyle=k.col;
+    for(const [a,b] of k.edges){const both=lit[a]&&lit[b];x.globalAlpha=both?.7:on?.24:.1;x.beginPath();x.moveTo(P[a][0],P[a][1]);x.lineTo(P[b][0],P[b][1]);x.stroke()}
+    const spr=sprite(k.col);
+    P.forEach((p,j)=>{if(lit[j]){const g=(15+(t?2*Math.sin(t*.002+j):0))*s;x.globalAlpha=.95;x.drawImage(spr,p[0]-g,p[1]-g,g*2,g*2);x.fillStyle='#ffffff';x.beginPath();x.arc(p[0],p[1],1.7*s,0,6.283);x.fill()}
+      else{x.globalAlpha=(on?.75:.5)+(t?.18*Math.sin(t*.0017+j*1.7):0);x.fillStyle='#dfe6ff';x.beginPath();x.arc(p[0],p[1],1.15*s,0,6.283);x.fill()}});
+    for(const [id,t0] of ignite){const j=k.idx[id];if(j==null)continue;const p=t?(t-t0)/1100:1;if(p>=1){ignite.delete(id);continue}
+      x.globalAlpha=1-p;x.strokeStyle=k.col;x.lineWidth=2;x.beginPath();x.arc(P[j][0],P[j][1],4+30*p*s,0,6.283);x.stroke();
+      x.globalAlpha=(1-p)*.9;x.drawImage(spr,P[j][0]-40*s*(1-p*.5),P[j][1]-40*s*(1-p*.5),80*s*(1-p*.5),80*s*(1-p*.5))}
+  });
+  x.globalAlpha=1;for(const b of city){x.fillStyle=b[4];x.fillRect(b[0],b[1],b[2],b[3]+1)}
+  for(const w of wins){x.globalAlpha=w[2];x.fillStyle='#ffe7a3';x.fillRect(w[0],w[1],2,3)}
+  x.globalAlpha=1;
+}
+let raf=0,lastT=0,skyVisible=true;
+function frame(t){raf=0;if(!skyVisible||document.hidden||RM.matches)return;if(t-lastT>=33){lastT=t;draw(t)}raf=requestAnimationFrame(frame)}
+function kick(){if(RM.matches){draw(0);return}if(!raf)raf=requestAnimationFrame(frame)}
+const skyIO=new IntersectionObserver(es=>{skyVisible=es[0].isIntersecting;if(skyVisible)kick()});skyIO.observe(scene);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+const skyRO=new ResizeObserver(()=>{layout();draw(RM.matches?0:performance.now());kick()});skyRO.observe(scene);
+RM.addEventListener?.('change',()=>{draw(0);kick()});
+cons.addEventListener('pointerover',e=>{const b=e.target.closest('.con');hoverCat=b?b.dataset.cat:null;if(RM.matches)draw(0)});
+cons.addEventListener('pointerleave',()=>{hoverCat=null;if(RM.matches)draw(0)});
 /* ---------- router ---------- */
 function show(v){for(const id of ['v-learn','v-projects','v-project'])$('#'+id).hidden=id!==v;
+  scene.classList.toggle('compact',v!=='v-learn');
   $('#tab-learn').setAttribute('aria-current',v==='v-learn'?'page':'false');$('#tab-proj').setAttribute('aria-current',v==='v-learn'?'false':'page')}
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
@@ -888,7 +969,7 @@ const totop=$('#totop');
 let lastY=scrollY;
 addEventListener('scroll',()=>{const y=scrollY,d=y-lastY;if(y<1200)totop.hidden=true;else if(d<-8)totop.hidden=false;else if(d>8)totop.hidden=true;if(Math.abs(d)>8)lastY=y},{passive:true});
 totop.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});document.querySelector('.tab[aria-current=page]')?.focus({preventScroll:true})});
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{if(document.startViewTransition&&!RM.matches)document.startViewTransition(route);else route()});
 renderRank();
 route();
 }

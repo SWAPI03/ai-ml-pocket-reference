@@ -11,6 +11,7 @@ It is one self-contained HTML file (`docs/index.html`). It needs no server, no i
 | **Learn** | 202 concept cards across 9 subjects: machine learning, statistics, deep learning, computer vision, NLP, Gen AI and LLMs, MLOps and data, Git, and commands and code |
 | **Projects** | 3 end-to-end production projects (fraud detection, visual defect inspection, a RAG support assistant), stage by stage, with the code and the concepts each stage uses |
 | **Practice** | Interview questions, plus 72 scenario-based coding drills in two modes |
+| **Progress sky** | The header is a live anime night sky over a city: each subject is a constellation and each card a star that lights up when you learn it, with lines forming between lit stars. Tap a constellation to study that subject |
 | **Ranks** | Earn XP as you study and climb nine anime-style ranks, from F (Data Wanderer) to SSS (The Singularity) |
 
 Every concept card has:
