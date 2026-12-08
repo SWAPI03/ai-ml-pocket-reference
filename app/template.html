@@ -55,7 +55,6 @@ h1{font:800 clamp(32px,6vw,48px)/1.05 'Red Hat Display',system-ui,sans-serif;let
 .linkbtn{border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;padding:0;font-size:14px}
 /* list */
 .sh{display:flex;align-items:center;gap:10px;margin:30px 0 4px;font:800 24px/1.15 'Red Hat Display',sans-serif;letter-spacing:-.01em}
-.sh i{width:14px;height:14px;border-radius:4px;flex:none}
 .gh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:18px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line);font-weight:700;font-size:15px;color:var(--mute)}
 .gh small{font-weight:500;font-size:13px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
@@ -263,8 +262,6 @@ h1{font-size:clamp(28px,5.4vw,44px);line-height:1.12;text-shadow:3px 3px 0 var(-
 .tab[aria-current=page]{box-shadow:inset 0 3px 0 var(--sakura)}
 /* sparkle markers */
 .dot{border-radius:0;width:14px;height:14px;margin-top:5px;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
-.sh i{border-radius:0;width:18px;height:18px;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
-.done::before{content:'✦ '}
 /* concept cards: panel outline, glow when open */
 .card{border-width:1.5px;box-shadow:3px 3px 0 rgba(0,0,0,.4)}
 .card.open{border-color:color-mix(in srgb,var(--sakura) 55%,var(--line));box-shadow:0 0 0 1px rgba(255,143,199,.18),0 0 22px rgba(255,143,199,.12),4px 4px 0 rgba(0,0,0,.45)}
@@ -422,6 +419,55 @@ h1{font-size:clamp(28px,5.4vw,44px);line-height:1.12;text-shadow:3px 3px 0 var(-
   .skycap{font-size:13px}
   .scene .tabs{margin-top:30px}
 }
+
+/* ---------- the star catalogue: list styled as the same sky ---------- */
+.chip{background:rgba(255,255,255,.03);border-color:#26346c}
+.chip i{background:var(--cc);box-shadow:0 0 8px var(--cc)}
+.chip:hover{border-color:color-mix(in srgb,var(--cc) 55%,#26346c)}
+.chip[aria-pressed=true]{background:color-mix(in srgb,var(--cc) 22%,#0b1433);border-color:var(--cc);color:#fff;box-shadow:0 0 18px color-mix(in srgb,var(--cc) 32%,transparent),2px 2px 0 var(--inkl)}
+.chip[aria-pressed=true] b{opacity:.85}
+.sh{display:flex;align-items:center;gap:18px;margin:44px 0 10px;padding:12px 20px 12px 12px;border-radius:20px;border:1px solid color-mix(in srgb,var(--sc) 30%,#24326a);background:radial-gradient(90% 160% at 0 50%,color-mix(in srgb,var(--sc) 18%,transparent),transparent 62%),linear-gradient(180deg,#0e1844,#0a1236);box-shadow:4px 4px 0 rgba(0,0,0,.4)}
+.shc{flex:none;width:104px;height:104px;border-radius:50%;background:radial-gradient(closest-side,rgba(5,9,32,.9),rgba(5,9,32,.4) 70%,transparent)}
+.shc svg{display:block;width:100%;height:100%}
+.sht{flex:1;display:flex;flex-direction:column;gap:5px}
+.shn{font:400 clamp(22px,3vw,30px)/1.1 var(--disp)}
+.sht small{font:500 14px/1.3 'Red Hat Text',system-ui,sans-serif;color:#c6cff2}
+.shbar{display:block;height:6px;max-width:280px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.shbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--sc) 45%,transparent),var(--sc));box-shadow:0 0 10px var(--sc)}
+.gh{align-items:center;gap:12px;margin:24px 0 8px;padding:0 2px 9px;border-bottom:1px dashed color-mix(in srgb,var(--sc) 32%,#24326a);color:#d5dcfa}
+.gh>span:first-child{flex:1}
+.gh small{color:var(--mute);white-space:nowrap}
+.strip{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;max-width:45%}
+.strip i{width:7px;height:7px;border-radius:50%;background:rgba(223,230,255,.2)}
+.strip i.on{background:var(--sc);box-shadow:0 0 7px var(--sc)}
+.card{border:1px solid #24326a;border-radius:16px;background:linear-gradient(180deg,#111b45,#0e173e);box-shadow:3px 3px 0 rgba(0,0,0,.4);transition:border-color .15s}
+.card:hover{border-color:color-mix(in srgb,var(--sc) 45%,#24326a)}
+.card.lit{border-color:color-mix(in srgb,var(--sc) 32%,#24326a);background:linear-gradient(100deg,color-mix(in srgb,var(--sc) 11%,#111b45),#0e173e 58%)}
+.card.open{border-color:color-mix(in srgb,var(--sc) 62%,#24326a);background:#0f1942;box-shadow:0 0 0 1px color-mix(in srgb,var(--sc) 22%,transparent),0 0 30px color-mix(in srgb,var(--sc) 14%,transparent),4px 4px 0 rgba(0,0,0,.45)}
+.card.open .head{background:linear-gradient(90deg,color-mix(in srgb,var(--sc) 15%,transparent),transparent 70%)}
+.cstar{position:relative;flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:2px;color:var(--sc)}
+.cstar svg{position:relative;z-index:1;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;opacity:.8}
+.cstar.on svg{fill:currentColor;stroke:#ffffff;stroke-width:.7;opacity:1}
+.cstar.on::before{content:'';position:absolute;inset:-10px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--sc) 55%,transparent),transparent)}
+.cstar.burst svg{animation:starpop .8s cubic-bezier(.2,1.7,.4,1)}
+.cstar.burst::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--sc);animation:starring .9s ease-out forwards}
+@keyframes starpop{0%{transform:scale(.2) rotate(-120deg)}100%{transform:none}}
+@keyframes starring{0%{transform:scale(.5);opacity:1}100%{transform:scale(3.4);opacity:0}}
+.done{background:color-mix(in srgb,var(--sc) 22%,transparent);color:color-mix(in srgb,var(--sc) 55%,#ffffff)}
+.star{color:#8892bf}
+.star.on{color:var(--sc)}
+.lbtn{display:inline-flex;align-items:center;gap:8px}
+.lbtn svg{width:15px;height:15px;fill:currentColor}
+.lbtn[aria-pressed=true]{background:var(--sc,var(--acc));border-color:var(--sc,var(--acc));color:#0b1433;box-shadow:0 0 16px color-mix(in srgb,var(--sc,var(--acc)) 40%,transparent),3px 3px 0 var(--inkl)}
+.meta{padding-top:18px}
+@media(max-width:600px){
+  .sh{gap:12px;padding:10px 14px 10px 8px;margin-top:34px}
+  .shc{width:78px;height:78px}
+  .strip{display:none}
+  .cstar{width:20px;height:20px}
+  .cstar svg{width:20px;height:20px}
+}
+@media(prefers-reduced-motion:reduce){.cstar.burst svg,.cstar.burst::after{animation:none}.cstar.burst::after{display:none}.card{transition:none}}
 </style>
 </head>
 <body>
@@ -540,6 +586,8 @@ CARDS.forEach(c=>{c.hay=[c.t,c.k,c.s,c.w,c.an,c.h,c.u,c.x,c.m,c.q,c.a,c.p,c.g,c.
 const $=s=>document.querySelector(s);
 const list=$('#list'),chips=$('#chips'),count=$('#count'),input=$('#q'),clr=$('#clr'),collapse=$('#collapse');
 let cat='all',q='',open=new Set(),pendingStage=null;
+const SPARK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C12.8 8.6 15.4 11.2 22 12C15.4 12.8 12.8 15.4 12 22C11.2 15.4 8.6 12.8 2 12C8.6 11.2 11.2 8.6 12 2Z"/></svg>';
+const justLit=new Set();
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.8h11v16.4l-5.5-4-5.5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
 const nIn=id=>CARDS.filter(c=>c.c===id).length;
 const lIn=id=>CARDS.filter(c=>c.c===id&&learned.has(c.id)).length;
@@ -563,7 +611,7 @@ function pool(){
 /* ---------- learn view ---------- */
 function renderChips(){
   const all=[{id:'all',name:'All',n:CARDS.length},...CATS.map(c=>({id:c.id,name:c.name,n:nIn(c.id),color:c.color})),{id:'saved',name:'Saved',n:saved.size}];
-  chips.innerHTML=all.map(c=>`<button class="chip" type="button" data-cat="${c.id}" aria-pressed="${cat===c.id}">${c.color?`<i style="background:${c.color}"></i>`:''}${esc(c.name)} <b>${c.n}</b></button>`).join('');
+  chips.innerHTML=all.map(c=>{const sc=catById[c.id]?starCol(catById[c.id]):'#f7e463';return `<button class="chip" type="button" data-cat="${c.id}" aria-pressed="${cat===c.id}" style="--cc:${sc}">${c.color?`<i></i>`:''}${esc(c.name)} <b>${c.n}</b></button>`}).join('');
 }
 function sec(label,text,cls){return text?`<div class="sec ${cls||''}"><div class="lab">${label}</div><p>${hl(text)}</p></div>`:''}
 const GLANES=[['Working directory','your desk'],['Staging area','the box'],['Local repository','your shelf'],['Remote (GitHub)','the warehouse']];
@@ -586,20 +634,21 @@ function relChip(id){const c=byId[id];return `<button class="rel" type="button" 
 function body(c){
   const C=catById[c.c];
   const related=CARDS.filter(x=>x.c===c.c&&x.g===c.g&&x.id!==c.id).slice(0,5);
-  return `<div class="body" style="--c:${c.c==='ml'?'#8c9bff':c.c==='ops'?'#ff8a73':C.color}">`+
+  return `<div class="body" style="--c:${starCol(C)};--sc:${starCol(C)}">`+
     sec('What it is',c.w,'lead')+(c.d?fig(c.d):'')+scen(c)+sec('Think of it like',c.an,'an')+sec('How it works',c.h)+sec(c.c==='git'?'When you’d use it':'Where it’s used',c.u)+
     (c.x?`<div class="sec"><div class="lab"><span>${c.c==='cmd'?'Code':'Example'}</span><button class="copy" type="button" data-copy="${c.id}">Copy</button></div><pre>${hl(c.x)}</pre></div>`:'')+
     (c.m?`<div class="sec mem"><div class="lab">Remember it as</div><p>${hl(c.m)}</p></div>`:'')+
     (c.q?`<div class="sec"><div class="lab">Interview question</div><div class="qa"><div class="qq">${hl(c.q)}</div><div>${hl(c.a)}</div></div></div>`:'')+
     (c.p?`<div class="sec warn"><div class="lab">Watch out</div><p>${hl(c.p)}</p></div>`:'')+
-    `<div class="acts"><button class="lbtn" type="button" data-learn="${c.id}" aria-pressed="${learned.has(c.id)}">${learned.has(c.id)?'Learned ✓':'Mark as learned'}</button>`+
+    `<div class="acts"><button class="lbtn" type="button" data-learn="${c.id}" aria-pressed="${learned.has(c.id)}">${SPARK}${learned.has(c.id)?'Learned':'Mark as learned'}</button>`+
     (related.length?`<div class="lab">More in ${esc(C.name)}: ${esc(c.g)}</div>`+related.map(x=>relChip(x.id)).join(''):'')+
     (c.used?`<div class="lab">Used in projects</div>`+c.used.map(u=>`<button class="rel" type="button" data-goto="${u.p}:${u.s}"><i style="background:${projById[u.p].color}"></i>${esc(u.n)}, stage ${u.s+1}</button>`).join(''):'')+
     `</div></div>`;
 }
 function cardHTML(c){
   const C=catById[c.c],o=open.has(c.id),s=saved.has(c.id);
-  return `<article class="card${o?' open':''}" id="${c.id}"><div class="head"><button class="tog" type="button" data-id="${c.id}" aria-expanded="${o}"><span class="dot" style="background:${C.color}"></span><span><span class="ti">${hl(c.t)}${learned.has(c.id)?'<span class="done">Learned</span>':''}</span><span class="su">${hl(c.s)}</span>${c.m?`<span class="mh">${hl(c.m)}</span>`:''}</span></button><button class="star${s?' on':''}" type="button" data-star="${c.id}" aria-pressed="${s}" aria-label="Save ${esc(c.t)}">${STAR}</button></div>${o?body(c):''}</article>`;
+  const L=learned.has(c.id),burst=justLit.delete(c.id);
+  return `<article class="card${o?' open':''}${L?' lit':''}" id="${c.id}" style="--sc:${starCol(C)}"><div class="head"><button class="tog" type="button" data-id="${c.id}" aria-expanded="${o}"><span class="cstar${L?' on':''}${burst?' burst':''}" aria-hidden="true">${SPARK}</span><span><span class="ti">${hl(c.t)}${L?'<span class="done">Learned</span>':''}</span><span class="su">${hl(c.s)}</span>${c.m?`<span class="mh">${hl(c.m)}</span>`:''}</span></button><button class="star${s?' on':''}" type="button" data-star="${c.id}" aria-pressed="${s}" aria-label="Save ${esc(c.t)}">${STAR}</button></div>${o?body(c):''}</article>`;
 }
 function render(){
   const r=pool(),ts=terms();
@@ -610,8 +659,9 @@ function render(){
   const grouped=!ts.length&&cat!=='saved';
   for(const c of r){
     if(grouped){
-      if(cat==='all'&&c.c!==lastC){const C=catById[c.c];html+=`<h2 class="sh"><i style="background:${C.color}"></i>${esc(C.name)}</h2>`;lastG=null}
-      if(c.g!==lastG){const gl=r.filter(x=>x.c===c.c&&x.g===c.g);html+=`<div class="gh"><span>${esc(c.g)}</span><small>${gl.filter(x=>learned.has(x.id)).length} of ${gl.length} learned</small></div>`}
+      if(c.c!==lastC){const C=catById[c.c],ci=CATS.indexOf(C),all=CARDS.filter(x=>x.c===c.c),lit=all.filter(x=>learned.has(x.id)).length;
+        html+=`<h2 class="sh" style="--sc:${starCol(C)}"><span class="shc" aria-hidden="true">${miniCon(ci)}</span><span class="sht"><span class="shn">${esc(C.name)}</span><small>${lit} of ${all.length} stars lit</small><span class="shbar"><i style="width:${Math.round(lit/all.length*100)}%"></i></span></span></h2>`;lastG=null}
+      if(c.g!==lastG){const gl=r.filter(x=>x.c===c.c&&x.g===c.g),gn=gl.filter(x=>learned.has(x.id)).length;html+=`<div class="gh" style="--sc:${starCol(catById[c.c])}"><span>${esc(c.g)}</span><span class="strip" aria-hidden="true">${gl.map(x=>`<i${learned.has(x.id)?' class="on"':''}></i>`).join('')}</span><small>${gn} of ${gl.length} learned</small></div>`}
       lastC=c.c;lastG=c.g;
     }
     html+=cardHTML(c);
@@ -685,7 +735,7 @@ document.addEventListener('click',e=>{
   const d=t.dataset;
   if(d.id){open.has(d.id)?open.delete(d.id):open.add(d.id);refreshCard(d.id)}
   else if(d.star){saved.has(d.star)?saved.delete(d.star):saved.add(d.star);LS.set('aimlref.saved.v1',[...saved]);afterToggle(d.star)}
-  else if(d.learn){const had=learned.has(d.learn);had?learned.delete(d.learn):learned.add(d.learn);LS.set('aimlref.learned.v1',[...learned]);afterToggle(d.learn);if(!had)igniteStar(d.learn);xpChanged(had?-RK.learn:RK.learn)}
+  else if(d.learn){const had=learned.has(d.learn);had?learned.delete(d.learn):learned.add(d.learn);LS.set('aimlref.learned.v1',[...learned]);if(!had)justLit.add(d.learn);afterToggle(d.learn);if(!had)igniteStar(d.learn);justLit.delete(d.learn);xpChanged(had?-RK.learn:RK.learn)}
   else if(d.copy){copyText(t,byId[d.copy].x)}
   else if(d.pcopy){const [pid,i]=d.pcopy.split(':');copyText(t,projById[pid].stages[+i].code)}
   else if(d.sheet){openSheet(d.sheet)}
@@ -910,6 +960,11 @@ function layout(){
       lay[i]={cx:ox+x0+cellW/2,cy:oy+y0+(cellH-lab)/2+2,r,box:[x0,y0,cellW,cellH]}});
   }
   placeCons();
+}
+function miniCon(i){
+  const k=CON[i],lit=k.ids.map(id=>learned.has(id)),f=v=>v.toFixed(3);
+  return `<svg viewBox="-1.3 -1.3 2.6 2.6">`+k.edges.map(([a,b])=>`<line x1="${f(k.pts[a][0])}" y1="${f(k.pts[a][1])}" x2="${f(k.pts[b][0])}" y2="${f(k.pts[b][1])}" stroke="${k.col}" stroke-width=".03" opacity="${lit[a]&&lit[b]?.85:.22}"/>`).join('')+
+    k.pts.map((p,j)=>lit[j]?`<circle cx="${f(p[0])}" cy="${f(p[1])}" r=".17" fill="${k.col}" opacity=".3"/><circle cx="${f(p[0])}" cy="${f(p[1])}" r=".075" fill="#fff"/>`:`<circle cx="${f(p[0])}" cy="${f(p[1])}" r=".05" fill="#dfe6ff" opacity=".55"/>`).join('')+`</svg>`;
 }
 function placeCons(){
   cons.innerHTML=CON.map((k,i)=>{const L=lay[i];if(!L)return '';const lit=k.ids.filter(id=>learned.has(id)).length;
