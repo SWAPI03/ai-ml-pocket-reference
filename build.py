@@ -13,10 +13,11 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'content'))
 
 import cards_ml, cards_stats, cards_dl, cards_cv, cards_nlp, cards_gen, cards_ops  # noqa: E402
-import cards_extra, cards_git, cards_cmd, projects as projects_mod, drills, ranks  # noqa: E402
+import cards_extra, cards_git, cards_cmd, projects as projects_mod, drills, ranks, visuals  # noqa: E402
 import examples_ml, examples_dl, examples_gen, examples_git  # noqa: E402
 
 TEMPLATE = ROOT / 'app' / 'template.html'
+VISUALS_JS = ROOT / 'app' / 'visuals.js'
 OUTPUT = ROOT / 'docs' / 'index.html'
 
 # Real-life examples, keyed by card title.
@@ -111,6 +112,25 @@ def add_ids_and_examples(cards):
         errors.append('examples with no matching card: ' + ', '.join(sorted(extra)))
 
 
+def add_visuals(cards):
+    """Attach each card's picture spec and check every card has a valid one."""
+    titles = {c['t'] for c in cards}
+    for t in sorted(set(visuals.V) - titles):
+        errors.append('picture for a card that does not exist: ' + t)
+    for c in cards:
+        v = visuals.V.get(c['t'])
+        if not v:
+            errors.append('no picture for ' + c['t'])
+            continue
+        kind = v[0]
+        if kind in visuals.KINDS:
+            if len(v) < 2 or v[1] not in visuals.KINDS[kind]:
+                errors.append(f'unknown {kind} picture {v[1:2]} for {c["t"]}')
+        elif kind not in visuals.HTML_TYPES:
+            errors.append(f'unknown picture type {kind} for {c["t"]}')
+        c['v'] = v
+
+
 def link_projects(cards):
     """Resolve each project stage's concept titles to card ids, and record
     on each card which projects use it."""
@@ -185,6 +205,7 @@ def js(obj):
 def main():
     cards = order_cards()
     add_ids_and_examples(cards)
+    add_visuals(cards)
     projects, used_in = link_projects(cards)
     check_text(cards, 'cards')
     check_text(projects, 'projects')
@@ -201,6 +222,7 @@ def main():
             c['used'] = used_in[c['id']]
 
     html = TEMPLATE.read_text(encoding='utf-8')
+    html = html.replace('/*VISUALS*/', VISUALS_JS.read_text(encoding='utf-8'))
     html = (html.replace('/*CATS*/', js(CATS)).replace('/*CARDS*/', js(cards))
                 .replace('/*PROJECTS*/', js(projects)).replace('/*DRILLS*/', js(drills.D))
                 .replace('/*RANKS*/', js({'learn': ranks.LEARN_XP, 'drill': ranks.DRILL_XP, 'ranks': ranks.RANKS})))

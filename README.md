@@ -16,7 +16,8 @@ It is one self-contained HTML file (`docs/index.html`). It needs no server, no i
 
 Every concept card has:
 - **What it is**, in plain words
-- **A real-life example**: a person weighs two or three options and picks the one that fits, with the reason
+- **Picture it**: a diagram drawn for that concept (a loss curve, a decision boundary, a confusion matrix, a git branch graph, a join diagram, a pipeline and so on)
+- **A real-life example** drawn as a decision map: a person weighs two or three options and picks the one that fits, with the reason
 - **How it works**, **where it's used**, and a code or command example you can copy
 - **A memory hook**, an **interview question** with a model answer, and a **common pitfall**
 
@@ -42,6 +43,7 @@ python build.py
 
 `build.py` validates everything before it writes `docs/index.html`, and stops with a list of problems if any check fails:
 - every card has a real-life example with exactly one best option
+- every card has a picture, and every picture type and kind exists
 - every project stage links to concept cards that exist
 - every drill has a blank to fill or a valid wrong line
 - rank thresholds go up, and the top rank can actually be reached
@@ -52,11 +54,13 @@ It needs only Python 3.8 or later, with no third-party packages.
 ## Project structure
 
 ```
-app/template.html     the page: layout, styles and all app logic
+app/template.html     the page: layout, styles and app logic
+app/visuals.js        the diagram library that draws every picture
 content/
   common.py           E(), the helper that defines one concept card
   cards_*.py          concept cards, one file per subject
   examples_*.py       the real-life example for every card, keyed by card title
+  visuals.py          the picture for every card, keyed by card title
   projects.py         the three end-to-end projects
   drills.py           fill-the-gap and spot-the-mistake drills
   ranks.py            XP rules and the rank ladder
@@ -68,8 +72,9 @@ docs/index.html       the built app (generated: edit content/, then rebuild)
 
 1. Add an `E(...)` entry to the right `content/cards_*.py` file. The fields are documented in `content/common.py`.
 2. Add its real-life example, under the same title, to the matching `content/examples_*.py` file.
-3. If the subject's groups in `build.py` count cards, increase the count of the group it belongs to.
-4. Run `python build.py`. If it reports a problem, fix it and run it again.
+3. Add its picture, under the same title, to `content/visuals.py`.
+4. If the subject's groups in `build.py` count cards, increase the count of the group it belongs to.
+5. Run `python build.py`. If it reports a problem, fix it and run it again.
 
 ## Credits
 

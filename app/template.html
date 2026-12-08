@@ -468,6 +468,118 @@ h1{font-size:clamp(28px,5.4vw,44px);line-height:1.12;text-shadow:3px 3px 0 var(-
   .cstar svg{width:20px;height:20px}
 }
 @media(prefers-reduced-motion:reduce){.cstar.burst svg,.cstar.burst::after{animation:none}.cstar.burst::after{display:none}.card{transition:none}}
+
+/* ---------- pictures: one per card ---------- */
+.vis{margin-top:4px;padding:14px 12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--sc) 22%,#22306a);background:radial-gradient(120% 90% at 0 0,color-mix(in srgb,var(--sc) 10%,transparent),transparent 60%),#0a1236}
+.vsvg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;overflow:visible}
+.vt{font:500 13.5px 'Red Hat Text',system-ui,sans-serif;fill:#e3e8ff;paint-order:stroke;stroke:#0a1236;stroke-width:4px;stroke-linejoin:round}
+.vt.vax{fill:#9aa6d6;font-size:12.5px}
+.vt.b{font-weight:700}
+.vt.sm{font-size:12.5px;font-weight:600}
+.vt.tiny{font-size:11px;font-weight:700;fill:#0b1433;stroke:none}
+.vt.tagt{font-size:11.5px;font-weight:700;fill:#0b1433;stroke:none}
+.vt.mono{font-family:'Red Hat Mono',ui-monospace,monospace;font-size:12.5px;fill:#f7e463}
+.vt.hl{fill:var(--sc)}.vt.ye{fill:#f7e463}.vt.sk{fill:#ff8fc7}.vt.bl{fill:#67b7ff}
+.gmap .garr.off{opacity:.25}
+.vflow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px}
+.vstep{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:6px 12px 6px 6px;border-radius:12px;background:#17235a;border:1px solid #2a3a78;font-size:14.5px;line-height:1.3}
+.vstep b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#26346c;color:#c6cff2;font-size:12.5px}
+.vstep.on{background:color-mix(in srgb,var(--sc) 22%,#17235a);border-color:var(--sc);box-shadow:0 0 16px color-mix(in srgb,var(--sc) 25%,transparent)}
+.vstep.on b{background:var(--sc);color:#0b1433}
+.varr{flex:none;width:16px;height:2px;background:#5d6aa3;position:relative}
+.varr::after{content:'';position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:6px solid #5d6aa3;border-right:0}
+.vcmp{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+.vcol{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:12px;background:#17235a;border:1px solid #2a3a78}
+.vcol b{font:400 15px/1.25 var(--disp);color:var(--sc)}
+.vcol span{font-size:14px;line-height:1.4;color:#d5dcfa}
+.vcol.on{border-color:var(--sc);background:color-mix(in srgb,var(--sc) 16%,#17235a);box-shadow:0 0 18px color-mix(in srgb,var(--sc) 22%,transparent)}
+.vcol.on b::after{content:'  ✓ best';font:700 12.5px 'Red Hat Text',sans-serif;color:#f7e463}
+.vstk{display:flex;flex-direction:column;align-items:center;gap:5px}
+.vlay{width:100%;padding:9px 14px;border-radius:10px;background:#17235a;border:1px solid #2a3a78;text-align:center;font-size:14.5px;line-height:1.35}
+.vlay.on{border-color:var(--sc);background:color-mix(in srgb,var(--sc) 18%,#17235a);font-weight:700}
+.vtbl{overflow-x:auto}
+.vtbl table{width:100%;font-size:14px;border-collapse:collapse}
+.vtbl th{background:#17235a;color:#c6cff2;font-size:13px}
+.vtbl th,.vtbl td{padding:7px 10px;border-bottom:1px solid #22306a;text-align:left}
+.vtbl td.on{color:var(--sc);font-weight:700}
+.vtbls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vtbls .vtbl{flex:1 1 140px}
+.vtarr{font:600 13px 'Red Hat Mono',monospace;color:#f7e463;text-align:center;flex:1 1 100%}
+@media(min-width:601px){.vtarr{flex:0 1 150px}.vtarr::after{content:' →'}}
+.vbars{display:grid;gap:8px}
+.vbar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;align-items:center;gap:10px;font-size:14px}
+.vtrack{height:14px;border-radius:7px;background:#17235a;overflow:hidden}
+.vtrack i{display:block;height:100%;border-radius:7px;background:#5d6aa3}
+.vtrack i.on{background:linear-gradient(90deg,color-mix(in srgb,var(--sc) 55%,transparent),var(--sc));box-shadow:0 0 12px var(--sc)}
+.vbar b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.vnote{margin:10px 0 0;font-size:13px;color:#9aa6d6;text-align:center}
+.vseg{display:flex;gap:3px;border-radius:12px;overflow:hidden}
+.vseg span{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:6px 10px;background:color-mix(in srgb,var(--sc) 30%,#17235a);font-size:13px;line-height:1.25;min-width:0;overflow-wrap:anywhere}
+.vseg span b{font-size:13.5px}
+.vseg span.b{background:#2d4f8f}.vseg span.k{background:color-mix(in srgb,#ff8fc7 40%,#17235a)}
+.vk{display:grid;gap:5px}
+.vk div{display:grid;grid-template-columns:4.2em repeat(5,minmax(0,1fr));gap:4px;align-items:center}
+.vk em{font-style:normal;font-size:12.5px;color:#9aa6d6}
+.vk span{height:22px;border-radius:5px;background:color-mix(in srgb,var(--sc) 30%,#17235a)}
+.vk span.b{background:#ff8fc7}
+.vchunks{position:relative;height:84px;border-radius:12px;background:#17235a}
+.vchunks span{position:absolute;top:10px;width:30%;height:64px;border-radius:10px;background:color-mix(in srgb,var(--sc) 28%,transparent);border:2px solid var(--sc);display:grid;place-items:center;font-size:13px}
+.vchunks span:nth-child(even){top:18px;height:56px;border-color:#ff8fc7;background:color-mix(in srgb,#ff8fc7 20%,transparent)}
+.vtok{display:flex;flex-wrap:wrap;gap:6px}
+.vtok span{display:inline-flex;flex-direction:column;align-items:center;padding:6px 10px;border-radius:10px;background:#17235a;border:1px solid #2a3a78}
+.vtok span b{font:500 15px 'Red Hat Mono',monospace;white-space:pre}
+.vtok span.on{border-color:var(--sc);background:color-mix(in srgb,var(--sc) 14%,#17235a)}
+.vtok em{font-style:normal;font-size:12px;color:var(--sc);font-weight:700}
+.vdiff{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px}
+.vdiff span{display:block;padding:0 6px;border-radius:4px}
+.vdiff .add{background:rgba(94,224,138,.14);color:#8ff0b0}
+.vdiff .del{background:rgba(255,107,107,.14);color:#ff9d9d}
+.vdiff .cf{color:#f7e463;font-weight:700}
+.vlanes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vlanes>div{display:grid;gap:8px}
+.vlane{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vlane em{font-style:normal;font-weight:700;font-size:13px;color:var(--sc);min-width:6.5em}
+.vlane span{padding:6px 10px;border-radius:10px;background:#17235a;border:1px solid #2a3a78;font-size:14px}
+/* real-life example as a decision map */
+.dm{position:relative}
+.dmwho{position:relative;display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.dmwho::after{content:'';position:absolute;left:19px;top:42px;bottom:-12px;border-left:2px solid #4c5c9e}
+.ava{position:relative;z-index:1;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--sc) 55%,#ffffff),var(--sc));color:#0b1433;font:400 18px/1 var(--disp);box-shadow:0 0 0 3px color-mix(in srgb,var(--sc) 25%,transparent),0 0 18px color-mix(in srgb,var(--sc) 35%,transparent)}
+.ava svg{width:24px;height:24px}
+.dmwho .story{margin:9px 0 0}
+.dm .opts{gap:12px;margin-left:19px;padding-left:24px}
+.dm .opt{position:relative;--br:#4c5c9e}
+.dm .opt.yes{--br:var(--sc);border-color:var(--sc);background:color-mix(in srgb,var(--sc) 12%,transparent);box-shadow:0 0 20px color-mix(in srgb,var(--sc) 20%,transparent)}
+.dm .opt.yes .mk{color:var(--sc)}
+.dm .opt::before{content:'';position:absolute;left:-26px;top:-13px;width:22px;height:36px;border-left:2px solid var(--br);border-bottom:2px solid var(--br);border-bottom-left-radius:12px}
+.dm .opt:not(:last-child)::after{content:'';position:absolute;left:-26px;top:-13px;bottom:-13px;border-left:2px solid #4c5c9e}
+.dm .opt.no{opacity:.82}
+.dm .out{margin-left:43px !important;border-left-color:var(--sc)}
+@media(max-width:600px){
+  .vis{padding:12px 8px}
+  .vcmp{grid-template-columns:repeat(min(var(--n),2),minmax(0,1fr))}
+  .vbar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto;font-size:13.5px}
+  .vstep{font-size:14px}
+  .dm .opts{margin-left:14px;padding-left:18px}
+  .dmwho::after{left:19px}
+  .dm .opt::before{left:-20px;width:16px}
+  .dm .opt:not(:last-child)::after{left:-20px}
+  .dm .out{margin-left:32px !important}
+}
+
+.vt.ink{fill:#0b1433;stroke:none}
+.vt.inw{fill:#eef1ff;stroke:none}
+.vgrp{display:inline-flex;align-items:center;gap:6px}
+.vtbl td{white-space:pre-line}
+.vsegbar{display:flex;gap:3px;height:30px;border-radius:10px;overflow:hidden}
+.vleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13.5px}
+.vleg span{display:inline-flex;align-items:center;gap:7px}
+.vleg i{width:12px;height:12px;border-radius:3px;flex:none}
+@media(max-width:600px){
+  .vflow{flex-direction:column;align-items:flex-start;gap:0}
+  .vgrp{flex-direction:column;align-items:flex-start;gap:0}
+  .vgrp .varr{margin:10px 0 10px 12px;transform:rotate(90deg)}
+}
 </style>
 </head>
 <body>
@@ -616,26 +728,30 @@ function renderChips(){
 function sec(label,text,cls){return text?`<div class="sec ${cls||''}"><div class="lab">${label}</div><p>${hl(text)}</p></div>`:''}
 const GLANES=[['Working directory','your desk'],['Staging area','the box'],['Local repository','your shelf'],['Remote (GitHub)','the warehouse']];
 const GROWS=[['git clone',4,1],['git add',1,2],['git commit',2,3],['git push',3,4],['git fetch',4,3],['git pull',4,1],['git switch',3,1],['restore --staged',3,2],['git restore',2,1]];
-function fig(id){
+function fig(id,on){
   if(id!=='gitmap')return '';
-  let h='<div class="gmap" role="img" aria-label="Git commands moving changes between working directory, staging area, local repository and remote">';
+  const rows=on&&on.length?GROWS.filter(r=>on.includes(r[0])):GROWS;
+  let h=`<div class="gmap" role="img" aria-label="Git commands moving changes between working directory, staging area, local repository and remote" style="grid-template-rows:auto repeat(${rows.length},50px)">`;
   GLANES.forEach((l,i)=>{h+=`<div class="gcol" style="grid-column:${i+1}"></div><div class="glh" style="grid-column:${i+1}"><b>${l[0]}</b><small>${l[1]}</small></div>`});
-  GROWS.forEach((r,j)=>{const a=Math.min(r[1],r[2]),b=Math.max(r[1],r[2]);h+=`<div class="garr ${r[2]>r[1]?'r':'l'}" style="grid-row:${j+2};grid-column:${a}/${b+1};--k:${b-a+1}"><code>${r[0]}</code></div>`});
+  rows.forEach((r,j)=>{const a=Math.min(r[1],r[2]),b=Math.max(r[1],r[2]);h+=`<div class="garr ${r[2]>r[1]?'r':'l'}" style="grid-row:${j+2};grid-column:${a}/${b+1};--k:${b-a+1}"><code>${r[0]}</code></div>`});
   return h+'</div><p class="gcap">Arrows show where each command moves your changes. Right = towards sharing, left = bringing work back.</p>';
 }
+const NOT_NAMES=new Set(['A','An','The','Your','Two','Three','In','When','After','Before','Every','At','On','For','During','Our','Its','This','That','One','You','If','As','Some','Most','Many','Each','Data','New']);
+const PERSON='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="currentColor"/><path d="M4.5 20.5c.8-4.2 3.8-6.5 7.5-6.5s6.7 2.3 7.5 6.5z" fill="currentColor"/></svg>';
 function scen(c){
   if(!c.sc)return '';
-  const [story,opts,outcome]=c.sc;
-  return `<div class="sec scn"><div class="lab">Real-life example</div><p class="story">${hl(story)}</p><div class="opts">`+
+  const [story,opts,outcome]=c.sc,m=story.match(/^([A-Z][a-z]+)\b/),who=m&&!NOT_NAMES.has(m[1])?esc(m[1][0]):PERSON;
+  return `<div class="sec scn"><div class="lab">Real-life example</div><div class="dm"><div class="dmwho"><span class="ava">${who}</span><p class="story">${hl(story)}</p></div><div class="opts">`+
     opts.map(o=>`<div class="opt ${o[1]?'yes':'no'}"><span class="mk">${o[1]?'✓ Best fit':'✗ Not this'}</span><b>${hl(o[0])}</b><span class="why">${hl(o[2])}</span></div>`).join('')+
-    `</div><p class="out"><b>Decision:</b> ${hl(outcome)}</p></div>`;
+    `</div><p class="out"><b>Decision:</b> ${hl(outcome)}</p></div></div>`;
 }
+/*VISUALS*/
 function relChip(id){const c=byId[id];return `<button class="rel" type="button" data-sheet="${id}"><i style="background:${catById[c.c].color}"></i>${esc(c.t)}</button>`}
 function body(c){
   const C=catById[c.c];
   const related=CARDS.filter(x=>x.c===c.c&&x.g===c.g&&x.id!==c.id).slice(0,5);
   return `<div class="body" style="--c:${starCol(C)};--sc:${starCol(C)}">`+
-    sec('What it is',c.w,'lead')+(c.d?fig(c.d):'')+scen(c)+sec('Think of it like',c.an,'an')+sec('How it works',c.h)+sec(c.c==='git'?'When you’d use it':'Where it’s used',c.u)+
+    sec('What it is',c.w,'lead')+(c.v?vis(c):c.d?fig(c.d):'')+scen(c)+sec('Think of it like',c.an,'an')+sec('How it works',c.h)+sec(c.c==='git'?'When you’d use it':'Where it’s used',c.u)+
     (c.x?`<div class="sec"><div class="lab"><span>${c.c==='cmd'?'Code':'Example'}</span><button class="copy" type="button" data-copy="${c.id}">Copy</button></div><pre>${hl(c.x)}</pre></div>`:'')+
     (c.m?`<div class="sec mem"><div class="lab">Remember it as</div><p>${hl(c.m)}</p></div>`:'')+
     (c.q?`<div class="sec"><div class="lab">Interview question</div><div class="qa"><div class="qq">${hl(c.q)}</div><div>${hl(c.a)}</div></div></div>`:'')+
