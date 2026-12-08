@@ -11,6 +11,7 @@ It is one self-contained HTML file (`docs/index.html`). It needs no server, no i
 | **Learn** | 202 concept cards across 9 subjects: machine learning, statistics, deep learning, computer vision, NLP, Gen AI and LLMs, MLOps and data, Git, and commands and code |
 | **Projects** | 3 end-to-end production projects (fraud detection, visual defect inspection, a RAG support assistant), stage by stage, with the code and the concepts each stage uses |
 | **Practice** | Interview questions, plus 72 scenario-based coding drills in two modes |
+| **Ranks** | Earn XP as you study and climb nine anime-style ranks, from F (Data Wanderer) to SSS (The Singularity) |
 
 Every concept card has:
 - **What it is**, in plain words
@@ -22,7 +23,9 @@ The practice drills cover Git, SQL, pandas and NumPy, scikit-learn, TensorFlow a
 - **Fill the gap:** a scenario and code with one line missing. You write it.
 - **Spot the mistake:** a scenario and code with one wrong line. You find it and say why.
 
-When the app runs inside Claude, typed answers are graded by Claude. In a plain browser, you compare your answer with the model answer and mark it yourself. Saved cards, learned cards and solved drills are stored in your browser.
+You earn 10 XP for each card you mark as learned and 15 XP for each drill you solve. Tap your rank badge in the header to see the full ladder; reaching a new rank shows a rank-up screen. The XP values and rank titles live in `content/ranks.py`.
+
+When the app runs inside Claude, typed answers are graded by Claude. In a plain browser, you compare your answer with the model answer and mark it yourself. Saved cards, learned cards, solved drills and your rank are stored in your browser.
 
 ## Run it
 
@@ -40,6 +43,7 @@ python build.py
 - every card has a real-life example with exactly one best option
 - every project stage links to concept cards that exist
 - every drill has a blank to fill or a valid wrong line
+- rank thresholds go up, and the top rank can actually be reached
 - no em dashes, and no personal project names (this is a general reference)
 
 It needs only Python 3.8 or later, with no third-party packages.
@@ -54,6 +58,7 @@ content/
   examples_*.py       the real-life example for every card, keyed by card title
   projects.py         the three end-to-end projects
   drills.py           fill-the-gap and spot-the-mistake drills
+  ranks.py            XP rules and the rank ladder
 build.py              validates the content and writes docs/index.html
 docs/index.html       the built app (generated: edit content/, then rebuild)
 ```

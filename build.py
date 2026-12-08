@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'content'))
 
 import cards_ml, cards_stats, cards_dl, cards_cv, cards_nlp, cards_gen, cards_ops  # noqa: E402
-import cards_extra, cards_git, cards_cmd, projects as projects_mod, drills  # noqa: E402
+import cards_extra, cards_git, cards_cmd, projects as projects_mod, drills, ranks  # noqa: E402
 import examples_ml, examples_dl, examples_gen, examples_git  # noqa: E402
 
 TEMPLATE = ROOT / 'app' / 'template.html'
@@ -166,6 +166,18 @@ def check_drills():
             errors.append('spot drill bad line out of range: ' + d['sc'][:50])
 
 
+def check_ranks(n_cards):
+    xps = [r['xp'] for r in ranks.RANKS]
+    if xps[0] != 0 or any(a >= b for a, b in zip(xps, xps[1:])):
+        errors.append('rank XP thresholds must start at 0 and go up')
+    if len({r['r'] for r in ranks.RANKS}) != len(ranks.RANKS):
+        errors.append('rank letters must be unique')
+    max_xp = n_cards * ranks.LEARN_XP + len(drills.D) * ranks.DRILL_XP
+    if xps[-1] > max_xp:
+        errors.append(f'top rank needs {xps[-1]} XP but only {max_xp} can be earned')
+    return max_xp
+
+
 def js(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
@@ -178,6 +190,8 @@ def main():
     check_text(projects, 'projects')
     check_text(drills.D, 'drills')
     check_drills()
+    check_text(ranks.RANKS, 'ranks')
+    max_xp = check_ranks(len(cards))
     if errors:
         print('\n'.join(errors))
         sys.exit(1)
@@ -188,7 +202,8 @@ def main():
 
     html = TEMPLATE.read_text(encoding='utf-8')
     html = (html.replace('/*CATS*/', js(CATS)).replace('/*CARDS*/', js(cards))
-                .replace('/*PROJECTS*/', js(projects)).replace('/*DRILLS*/', js(drills.D)))
+                .replace('/*PROJECTS*/', js(projects)).replace('/*DRILLS*/', js(drills.D))
+                .replace('/*RANKS*/', js({'learn': ranks.LEARN_XP, 'drill': ranks.DRILL_XP, 'ranks': ranks.RANKS})))
     OUTPUT.parent.mkdir(exist_ok=True)
     OUTPUT.write_text(html, encoding='utf-8')
 
@@ -196,6 +211,7 @@ def main():
     print(f'{len(cards)} cards {dict(Counter(c["c"] for c in cards))}')
     print(f'{len(projects)} projects, {sum(len(p["stages"]) for p in projects)} stages, '
           f'{len(drills.D)} drills ({fills} fill, {len(drills.D) - fills} spot)')
+    print(f'{len(ranks.RANKS)} ranks, {max_xp} XP available, top rank at {ranks.RANKS[-1]["xp"]}')
     print(f'wrote {OUTPUT.relative_to(ROOT)} ({len(html) // 1024} KB)')
 
 
